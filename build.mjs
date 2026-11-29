@@ -90,9 +90,7 @@ const doses = files.map((f) => parse(f, readFileSync(`lore/${f}`, 'utf8')))
 
 const taleFiles = readdirSync('tales').filter((f) => f.endsWith('.md')).sort()
 const tales = taleFiles.map((f) => parse(f, readFileSync(`tales/${f}`, 'utf8')))
-for (let i = 1; i < tales.length; i++) {
-  if (tales[i].epoch < tales[i - 1].epoch) throw new Error(`tales/${taleFiles[i]}: tales must be in era order`)
-}
+// Tales unlock in file order, so new tales are appended with the next number; never renumber existing ones.
 
 const template = readFileSync('src/index.html', 'utf8')
 const data = JSON.stringify({ epochs: EPOCHS, doses, tales }).replace(/</g, '\\u003c')
