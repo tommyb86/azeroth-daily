@@ -997,6 +997,32 @@ function renderLM () {
     </form>`;
 }
 
+// Short lore answers don't need hidden reasoning, which eats the length limit and is billed as output.
+// Look up what the chosen model allows on OpenRouter and turn reasoning off, or to its lowest setting.
+const LM_REASON_KEY = 'azeroth-daily.loremaster.reasoning';
+async function lmReasoning (model) {
+  let cache = {};
+  try { cache = JSON.parse(localStorage.getItem(LM_REASON_KEY)) || {}; } catch (e) {}
+  if (cache[model] !== undefined) return cache[model];
+  let setting = { exclude: true };
+  try {
+    const res = await fetch('https://openrouter.ai/api/v1/models');
+    const info = (await res.json()).data.find((m) => m.id === model)?.reasoning;
+    if (info) {
+      const order = ['none', 'minimal', 'low', 'medium', 'high', 'xhigh', 'max'];
+      const efforts = (info.supported_efforts || []).slice().sort((a, b) => order.indexOf(a) - order.indexOf(b));
+      if (!info.mandatory && efforts.includes('none')) setting = { effort: 'none', exclude: true };
+      else if (!info.mandatory && 'default_enabled' in info) setting = { enabled: false };
+      else if (efforts.length) setting = { effort: efforts[0], exclude: true };
+    } else if (info === undefined) {
+      setting = {};
+    }
+    cache[model] = setting;
+    try { localStorage.setItem(LM_REASON_KEY, JSON.stringify(cache)); } catch (e) {}
+  } catch (e) {}
+  return setting;
+}
+
 async function lmAsk (question) {
   const cfg = lmLoad();
   if (!cfg || lmBusy || !question.trim()) return;
@@ -1025,6 +1051,8 @@ async function lmAsk (question) {
     history.push({ role: m.role, content: m.content });
   });
   try {
+    const model = cfg.model || LM_MODELS[0][0];
+    const reasoning = await lmReasoning(model);
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
       signal: ctrl.signal,
@@ -1035,8 +1063,9 @@ async function lmAsk (question) {
         'X-Title': 'Azeroth Daily'
       },
       body: JSON.stringify({
-        model: cfg.model || LM_MODELS[0][0],
+        model,
         stream: true,
+        ...(Object.keys(reasoning).length ? { reasoning } : {}),
         // Generous cap: some cheaper models spend tokens reasoning before they answer.
         max_tokens: 2500,
         messages: [{ role: 'system', content: lmSystemPrompt(from) }, ...history.slice(-12)]
