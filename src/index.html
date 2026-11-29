@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Azeroth Daily</title>
+<meta name="description" content="One short, beginner-friendly piece of Warcraft lore every day, told in the order it happened.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@500;700&family=Cormorant+Garamond:wght@600;700&display=swap">
+<style>
+/* Layout: a single reading column under a chronicle-style timeline of eras; one dose per day. */
+:root {
+  --bg: #eceef1;
+  --surface: #f7f8fa;
+  --ink: #1a2130;
+  --muted: #5b6475;
+  --line: #cfd4dc;
+  --accent: #8a5a12;
+  --accent-soft: #ead9b8;
+  --rune: #2f5f8f;
+  --locked: #b8bec8;
+  --font-display: "Cormorant Garamond", "Iowan Old Style", Georgia, serif;
+  --font-body: "Alegreya", "Iowan Old Style", Georgia, serif;
+  --font-label: "Alegreya Sans SC", "Gill Sans", "Trebuchet MS", sans-serif;
+  --measure: 38rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1118; --surface: #141a24; --ink: #e6e1d5; --muted: #98a1b0; --line: #263040;
+    --accent: #d9b465; --accent-soft: #3a3120; --rune: #7fb0e0; --locked: #3a4454;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1118; --surface: #141a24; --ink: #e6e1d5; --muted: #98a1b0; --line: #263040;
+  --accent: #d9b465; --accent-soft: #3a3120; --rune: #7fb0e0; --locked: #3a4454;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1.125rem/1.65 var(--font-body);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+a { color: var(--rune); }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+
+.wrap {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.label {
+  font: 700 0.8rem/1.2 var(--font-label);
+  letter-spacing: 0.08em;
+  text-transform: lowercase;
+  color: var(--muted);
+}
+
+/* Header */
+.masthead { padding-block: 1.75rem 1rem; display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.brand { margin: 0; font: 700 1.6rem/1 var(--font-display); letter-spacing: 0.01em; }
+.brand a { color: inherit; text-decoration: none; }
+.brand span { color: var(--accent); }
+.progress { display: flex; gap: 1.25rem; align-items: baseline; }
+.progress b { font: 700 1.05rem/1 var(--font-body); color: var(--ink); font-variant-numeric: tabular-nums; }
+
+/* Timeline */
+.timeline { padding-block: 0.5rem 1.5rem; border-bottom: 1px solid var(--line); }
+.eras { list-style: none; margin: 0; padding: 0; display: flex; gap: 4px; }
+.era { flex: var(--n) 1 0; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.ticks { display: flex; gap: 2px; height: 10px; }
+.tick { flex: 1; border-radius: 1px; background: var(--locked); opacity: 0.55; border: 0; padding: 0; cursor: default; }
+.tick.open { background: var(--accent); opacity: 0.5; cursor: pointer; }
+.tick.open:hover { opacity: 0.85; }
+.tick.here { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent); }
+.era-name { display: none; font: 500 0.68rem/1.2 var(--font-label); letter-spacing: 0.04em; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-transform: lowercase; }
+.era.current .era-name { color: var(--accent); font-weight: 700; }
+.timeline-caption { margin: 0.75rem 0 0; font-size: 0.95rem; color: var(--muted); }
+.timeline-caption strong { color: var(--ink); font-weight: 500; }
+
+/* Dose */
+.dose { padding-block: 2.5rem 1rem; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 0.35rem 1rem; }
+.eyebrow .day { color: var(--accent); }
+.dose h2 {
+  margin: 0.6rem 0 0.4rem;
+  font: 700 clamp(2.4rem, 7vw, 3.6rem)/1.02 var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.place { margin: 0 0 2rem; color: var(--muted); font-style: italic; }
+.story { max-width: var(--measure); }
+.story p { margin: 0 0 1.15em; }
+.story p:first-child::first-letter {
+  float: left;
+  font: 700 3.9em/0.8 var(--font-display);
+  margin: 0.08em 0.08em 0 0;
+  color: var(--accent);
+}
+.story strong, .why strong { font-weight: 700; }
+.story ul { margin: 0 0 1.15em; padding-left: 1.2em; }
+.story li { margin-bottom: 0.25em; }
+
+.remember {
+  max-width: var(--measure);
+  margin: 2rem 0;
+  padding: 1.1rem 1.25rem;
+  background: var(--accent-soft);
+  border-radius: 4px;
+  display: grid;
+  gap: 0.35rem;
+}
+.remember p { margin: 0; font: 700 1.3rem/1.35 var(--font-display); }
+.remember .label { color: var(--accent); }
+
+.why { max-width: var(--measure); margin-block: 2rem; }
+.why h3, .names h3 { margin: 0 0 0.5rem; }
+.why p { margin: 0; }
+
+.names { max-width: var(--measure); margin-block: 2rem 0; }
+.names dl { margin: 0; display: grid; grid-template-columns: minmax(8rem, max-content) 1fr; border-top: 1px solid var(--line); }
+.names dt, .names dd { margin: 0; padding: 0.6rem 0; border-bottom: 1px solid var(--line); min-width: 0; }
+.names dt { font-weight: 700; padding-right: 1.25rem; }
+.names dd { color: var(--muted); }
+@media (max-width: 520px) {
+  .names dl { grid-template-columns: 1fr; }
+  .names dt { border-bottom: 0; padding-bottom: 0; }
+  .names dd { padding-top: 0.1rem; }
+}
+
+/* Pager */
+.pager { display: flex; justify-content: space-between; align-items: stretch; gap: 1rem; padding-block: 2rem 1rem; border-top: 1px solid var(--line); margin-top: 2.5rem; flex-wrap: wrap; }
+.pager > * { flex: 1 1 14rem; min-width: 0; }
+.nav-link {
+  display: grid; gap: 0.2rem; padding: 0.85rem 1rem; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--surface); text-decoration: none; color: var(--ink); text-align: left; cursor: pointer;
+}
+.nav-link:hover { border-color: var(--accent); }
+.nav-link.next { text-align: right; }
+.nav-link .t { font: 700 1.15rem/1.25 var(--font-display); }
+.nav-link.locked { cursor: default; color: var(--muted); background: transparent; border-style: dashed; }
+.nav-link.locked:hover { border-color: var(--line); }
+.countdown { font-variant-numeric: tabular-nums; }
+
+/* Codex */
+.codex { padding-block: 2.5rem 1rem; }
+.codex h2 { margin: 0 0 0.5rem; font: 700 clamp(2.2rem, 6vw, 3rem)/1.05 var(--font-display); }
+.codex > p { margin: 0 0 2rem; color: var(--muted); max-width: var(--measure); }
+.codex-era { margin-bottom: 1.75rem; }
+.codex-era h3 { margin: 0 0 0.4rem; color: var(--accent); }
+.codex ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.codex li { border-bottom: 1px solid var(--line); }
+.codex li a, .codex li span {
+  display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 0.75rem; align-items: baseline;
+  padding: 0.6rem 0; text-decoration: none; color: var(--ink);
+}
+.codex li a:hover .ct { color: var(--accent); }
+.codex li span { color: var(--locked); }
+.codex .cd { font: 700 0.8rem/1 var(--font-label); letter-spacing: 0.06em; color: var(--muted); font-variant-numeric: tabular-nums; }
+.codex .ct { font: 700 1.2rem/1.3 var(--font-display); min-width: 0; }
+.codex .cm { font-size: 0.85rem; color: var(--muted); }
+.codex li.today .cd { color: var(--accent); }
+
+.footer { padding-block: 2rem 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
+.textbtn { background: none; border: 0; padding: 0; color: var(--rune); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.confirm { display: inline-flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dose, .codex { animation: rise 0.45s ease-out both; }
+  @keyframes rise { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="masthead">
+    <h1 class="brand"><a href="#today">Azeroth <span>Daily</span></a></h1>
+    <div class="progress">
+      <span class="label">day <b id="dayNum">1</b> of <b id="dayTotal">1</b></span>
+      <a class="label" href="#codex">codex</a>
+    </div>
+  </header>
+
+  <section class="timeline" aria-label="Timeline of Azeroth">
+    <ol class="eras" id="eras"></ol>
+    <p class="timeline-caption" id="timelineCaption"></p>
+  </section>
+
+  <main id="main"></main>
+
+  <footer class="footer">
+    <span>A new dose unlocks every day at midnight. Lore summarised for beginners; World of Warcraft is a trademark of Blizzard Entertainment.</span>
+    <span id="resetArea"><button class="textbtn" id="resetBtn" type="button">Start the journey over</button></span>
+  </footer>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const { epochs, doses } = DATA;
+const N = doses.length;
+const DAY_MS = 86400000;
+const KEY = 'azeroth-daily.start';
+
+const $ = (id) => document.getElementById(id);
+const localDate = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+const iso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+
+function readStart () {
+  try {
+    const v = localStorage.getItem(KEY);
+    if (v && /^\d{4}-\d{2}-\d{2}$/.test(v)) {
+      const [y, m, d] = v.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    const today = localDate(new Date());
+    localStorage.setItem(KEY, iso(today));
+    return today;
+  } catch (e) {
+    return localDate(new Date());
+  }
+}
+
+let start = readStart();
+const unlocked = () => Math.min(N, Math.max(1, Math.round((localDate(new Date()) - start) / DAY_MS) + 1));
+
+function renderTimeline (current) {
+  const open = unlocked();
+  const groups = epochs.map((name, i) => ({ name, i, items: doses.map((d, n) => ({ d, n: n + 1 })).filter((x) => x.d.epoch === i) }))
+    .filter((g) => g.items.length);
+  $('eras').innerHTML = groups.map((g) => `
+    <li class="era${g.i === doses[current - 1].epoch ? ' current' : ''}" style="--n:${g.items.length}" title="${g.name}">
+      <div class="ticks">${g.items.map(({ d, n }) => n <= open
+        ? `<button type="button" class="tick open${n === current ? ' here' : ''}" data-day="${n}" aria-label="Day ${n}: ${d.title}" title="Day ${n}: ${d.title}"></button>`
+        : `<span class="tick" title="Day ${n}: locked"></span>`).join('')}</div>
+      <span class="era-name">${g.name}</span>
+    </li>`).join('');
+  const d = doses[current - 1];
+  $('timelineCaption').innerHTML = `You are in <strong>${d.era}</strong>. ${open} of ${N} stories unlocked.`;
+}
+
+function doseView (n) {
+  const d = doses[n - 1];
+  const open = unlocked();
+  const prev = n > 1 ? doses[n - 2] : null;
+  const next = n < N ? doses[n] : null;
+  let nextHtml = '<span></span>';
+  if (next && n + 1 <= open) {
+    nextHtml = `<a class="nav-link next" href="#day-${n + 1}"><span class="label">day ${n + 1} &rarr;</span><span class="t">${next.title}</span></a>`;
+  } else if (next) {
+    nextHtml = `<div class="nav-link next locked" aria-live="polite"><span class="label">unlocks in <span class="countdown" id="countdown"></span></span><span class="t">${next.title}</span></div>`;
+  } else {
+    nextHtml = `<a class="nav-link next" href="#codex"><span class="label">journey complete</span><span class="t">Browse the codex</span></a>`;
+  }
+  return `
+  <article class="dose">
+    <div class="eyebrow label"><span class="day">day ${n}</span><span>${d.era}</span><span>${d.minutes} min read</span></div>
+    <h2>${d.title}</h2>
+    <p class="place">${d.place}</p>
+    <div class="story">${d.story}</div>
+    <aside class="remember"><span class="label">remember</span><p>${d.remember}</p></aside>
+    <section class="why"><h3 class="label">why it matters</h3>${d.why}</section>
+    <section class="names"><h3 class="label">key names</h3><dl>${d.terms.map(([t, def]) => `<dt>${t}</dt><dd>${def}</dd>`).join('')}</dl></section>
+    <nav class="pager" aria-label="Other days">
+      ${prev ? `<a class="nav-link" href="#day-${n - 1}"><span class="label">&larr; day ${n - 1}</span><span class="t">${prev.title}</span></a>` : '<span></span>'}
+      ${nextHtml}
+    </nav>
+  </article>`;
+}
+
+function codexView () {
+  const open = unlocked();
+  const groups = epochs.map((name, i) => ({ name, items: doses.map((d, k) => ({ d, n: k + 1 })).filter((x) => x.d.epoch === i) }))
+    .filter((g) => g.items.length);
+  return `
+  <section class="codex">
+    <h2>The Codex</h2>
+    <p>Every story so far, grouped by era. Locked stories appear one per day, in the order events happened.</p>
+    ${groups.map((g) => `
+      <div class="codex-era">
+        <h3 class="label">${g.name}</h3>
+        <ol>${g.items.map(({ d, n }) => n <= open
+          ? `<li${n === open ? ' class="today"' : ''}><a href="#day-${n}"><span class="cd">day ${n}</span><span class="ct">${d.title}</span><span class="cm">${n === open ? 'today' : d.minutes + ' min'}</span></a></li>`
+          : `<li><span><span class="cd">day ${n}</span><span class="ct">Locked</span><span class="cm">${n - open === 1 ? 'tomorrow' : 'in ' + (n - open) + ' days'}</span></span></li>`).join('')}</ol>
+      </div>`).join('')}
+  </section>`;
+}
+
+let timer = null;
+function tickCountdown () {
+  const el = $('countdown');
+  if (!el) return;
+  const now = new Date();
+  const midnight = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  const s = Math.max(0, Math.floor((midnight - now) / 1000));
+  if (s === 0) { route(); return; }
+  const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+  el.textContent = `${h}h ${String(m).padStart(2, '0')}m ${String(sec).padStart(2, '0')}s`;
+}
+
+function route () {
+  const open = unlocked();
+  $('dayNum').textContent = open;
+  $('dayTotal').textContent = N;
+  const hash = location.hash.slice(1);
+  const m = hash.match(/^day-(\d+)$/);
+  let current = open;
+  let html;
+  if (hash === 'codex') {
+    html = codexView();
+    document.title = 'Codex · Azeroth Daily';
+  } else {
+    if (m) current = Math.min(N, Math.max(1, Number(m[1])));
+    html = doseView(current);
+    document.title = `${doses[current - 1].title} · Azeroth Daily`;
+  }
+  renderTimeline(current);
+  $('main').innerHTML = html;
+  clearInterval(timer);
+  tickCountdown();
+  timer = setInterval(tickCountdown, 1000);
+}
+
+$('eras').addEventListener('click', (e) => {
+  const b = e.target.closest('.tick.open');
+  if (b) location.hash = `day-${b.dataset.day}`;
+});
+
+function resetIdle () {
+  $('resetArea').innerHTML = '<button class="textbtn" id="resetBtn" type="button">Start the journey over</button>';
+  $('resetBtn').addEventListener('click', askReset);
+}
+function askReset () {
+  $('resetArea').innerHTML = '<span class="confirm">Lock every story except day 1? <button class="textbtn" id="resetYes" type="button">Yes, start over</button><button class="textbtn" id="resetNo" type="button">Cancel</button></span>';
+  $('resetYes').addEventListener('click', () => {
+    start = localDate(new Date());
+    try { localStorage.setItem(KEY, iso(start)); } catch (e) {}
+    resetIdle();
+    location.hash = 'day-1';
+    route();
+  });
+  $('resetNo').addEventListener('click', resetIdle);
+}
+resetIdle();
+
+window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) route(); });
+route();
+</script>
+</body>
+</html>

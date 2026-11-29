@@ -1,0 +1,24 @@
+{
+  "name": "azeroth-daily",
+  "version": "1.0.0",
+  "description": "A daily micro dose of Warcraft lore",
+  "scripts": {
+    "lint": "hallmark lint \"lore/*.md\" README.md",
+    "fix": "hallmark fix \"lore/*.md\" README.md",
+    "build": "node build.mjs",
+    "test": "npm run lint && npm run build"
+  },
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "hallmark": "^5.0.2"
+  },
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/azeroth-daily/azeroth-daily.git"
+  },
+  "hallmark": {
+    "toc": false
+  }
+}
