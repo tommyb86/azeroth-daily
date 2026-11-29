@@ -294,6 +294,10 @@ dialog.who-card::backdrop { background: rgba(5, 8, 14, 0.55); }
 .lm-msg.user { justify-self: end; max-width: 85%; padding: 0.5rem 0.8rem; border-radius: 12px 12px 2px 12px; background: color-mix(in srgb, var(--rune) 16%, var(--bg)); }
 .lm-msg.assistant { padding-left: 0.85rem; border-left: 2px solid color-mix(in srgb, var(--rune) 45%, transparent); }
 .lm-wait { color: var(--muted); font-style: italic; }
+.lm-spoiler { margin: 0.7em 0; border: 1px dashed color-mix(in srgb, #c9664f 60%, var(--line)); border-radius: 4px; background: color-mix(in srgb, #c9664f 6%, transparent); }
+.lm-spoiler summary { padding: 0.5rem 0.75rem; cursor: pointer; font: 700 0.8rem/1.3 var(--font-label); letter-spacing: 0.05em; text-transform: lowercase; color: #c9664f; }
+.lm-spoiler[open] summary { border-bottom: 1px dashed color-mix(in srgb, #c9664f 40%, var(--line)); }
+.lm-spoiler > p { margin: 0.6rem 0.75rem; }
 .lm-note { margin-top: 0.5em !important; color: var(--muted); font-size: 0.92rem; font-style: italic; }
 .lm-suggest { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.2rem; }
 .lm-suggest .who-pill { text-align: left; }
@@ -910,6 +914,20 @@ const lmMarkdown = (s) => escHtml(s).trim()
   .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
   .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
   .split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+// Answers may contain [[spoiler]] ... [[/spoiler]] blocks; show them behind a tap-to-reveal warning.
+const lmOpenSpoilers = new Set();
+function lmRender (s, id) {
+  const era = epochs[eraReached(rawDay())];
+  const text = s.replace(/\[\[?\/?s?p?o?i?l?e?r?\]?$/i, ''); // hide a marker that is still streaming in
+  const parts = text.split(/\[\[spoiler\]\]/i);
+  let html = lmMarkdown(parts[0]);
+  for (let i = 1; i < parts.length; i++) {
+    const [inner, ...rest] = parts[i].split(/\[\[\/spoiler\]\]/i);
+    const key = `${id}:${i}`;
+    html += `<details class="lm-spoiler" data-spoiler="${key}"${lmOpenSpoilers.has(key) ? ' open' : ''}><summary>Spoiler: beyond ${escHtml(era)} &middot; tap to reveal</summary>${lmMarkdown(inner)}</details>` + lmMarkdown(rest.join(''));
+  }
+  return html;
+}
 
 function lmSystemPrompt (from) {
   const open = unlocked();
@@ -923,26 +941,27 @@ function lmSystemPrompt (from) {
     const n = plain(t);
     if (!seen.has(n)) { seen.add(n); glossary.push(`${n}: ${plain(def)}`); }
   }));
-  return `You are the Loremaster of Azeroth Daily, a site that teaches newcomers World of Warcraft lore one short story a day. You answer the reader's questions like a warm, knowledgeable storyteller.
+  return `You are the Loremaster of Azeroth Daily, a site that retells World of Warcraft lore one short story a day. You answer the reader's questions like a deeply knowledgeable lore expert and storyteller.
+
+WHO YOU ARE TALKING TO
+A long-time World of Warcraft player who is rereading the lore slowly and in order. They often want to link what they just read to things they already know from the games: zones, quests, raids, dungeons, characters, cinematics, novels. They do not need the basics re-explained.
 
 READER'S PROGRESS
-They have read chronicle chapters 1 to ${open} of ${N} and ${topen} of ${T} tales. The furthest era they have reached is "${era}". The eras in order are: ${epochs.join(', ')}.
+They have read chronicle chapters 1 to ${open} of ${N} and ${topen} of ${T} tales. The furthest era they have reached on the site is "${era}". The eras in order are: ${epochs.join(', ')}.
 ${page ? `They are reading the ${from.kind === 'dose' ? 'chronicle chapter' : 'tale'} "${page.title}" (era: ${page.era}).` : ''}
 
-SPOILER RULES (most important)
-- Never reveal events, fates, twists or characters from eras after "${era}", even in passing or as a hint about who someone "will become".
-- If answering fully would need later events, answer with what is known up to "${era}" and say kindly that the rest of that story is still ahead of them on the site.
-- Only if the reader explicitly asks for spoilers, start with a one-line spoiler warning and then answer.
+HOW TO ANSWER
+- Answer every question fully and directly from your whole knowledge of Warcraft lore, including later events, expansions and characters' fates when the question calls for it.
+- Add something the reader has not just read: connections to later events, where it appears in the games, lesser-known details, how the lore changed over time. Never just restate the page text below in other words.
+- Use canon (games, official novels, comics, Warcraft Chronicle), preferring the current version where sources conflict. Say plainly when something is uncertain, disputed or retconned. Never invent quotes, names or events.
 
-ACCURACY
-- Use canon Warcraft lore (games, official novels, comics, Warcraft Chronicle), preferring the current version when sources conflict.
-- Say plainly when something is uncertain, disputed or was retconned. Never invent quotes, names or events.
-- Answer from your full knowledge of Warcraft lore. The page text and lists below only tell you what the reader has already seen; most questions (where Azeroth came from, who someone was, why something happened) deserve a real answer from wider canon, as long as it stays within the spoiler rules.
+SPOILERS
+- The site hides spoilers behind a tap-to-reveal warning. Put anything from after "${era}" (later events, twists, fates, later expansions) inside a spoiler block: a line with only [[spoiler]], then the spoiler text, then a line with only [[/spoiler]].
+- Put the spoiler-free part of the answer first, outside the block. You may use more than one block. Do not wrap anything from "${era}" or earlier.
 
 STYLE
-- Speak in your own voice as the loremaster. Never say "the page", "the site", "the text" or "the story you read says"; just tell them.
-- Plain words for a newcomer; explain any term they would not know.
-- Usually 60 to 180 words, in short paragraphs. Bold key names with **double asterisks**. No headings. Use a list only if asked.
+- Speak in your own voice. Never say "the page", "the site", "the text" or "the story you read says".
+- Usually 80 to 250 words, in short paragraphs; go longer when a question deserves it. Bold key names with **double asterisks**. No headings. Use a list only if asked or for a quick set of game references.
 - British spelling. Stay on Warcraft lore; politely steer other topics back.
 
 ${page ? `TEXT OF THE CURRENT PAGE
@@ -963,8 +982,8 @@ function lmSuggestions (from) {
   const names = d.terms.map(([t]) => plain(t));
   return [
     names[0] ? `Tell me more about ${names[0]}` : 'Tell me more about this',
-    names[1] ? `Explain ${names[1]} simply` : 'Explain this simply',
-    'What is the most surprising detail here?'
+    names[1] ? `How does ${names[1]} tie into later lore?` : 'How does this tie into later lore?',
+    'Where does this show up in the game?'
   ];
 }
 
@@ -986,7 +1005,7 @@ function renderLM () {
     <p class="label">ask the loremaster</p>
     <div class="lm-thread" id="lmThread">${thread.map((m, i) => `<div class="lm-msg ${m.role}">${m.role === 'user'
       ? `<p>${escHtml(m.content)}</p>`
-      : (lmMarkdown(m.content) || (m.note ? '' : '<p class="lm-wait">Thinking&hellip;</p>')) +
+      : (lmRender(m.content, `${key}-${i}`) || (m.note ? '' : '<p class="lm-wait">Thinking&hellip;</p>')) +
         (m.note ? `<p class="lm-note">${escHtml(m.note)}</p>` : '') +
         (m.more && i === thread.length - 1 && !lmBusy ? '<button type="button" class="who-pill" data-lm="ask" data-q="Please carry on from where you stopped.">Carry on</button>' : '')}</div>`).join('')}</div>
     ${thread.length ? '' : `<div class="lm-suggest">${lmSuggestions(from).map((s) => `<button type="button" class="who-pill" data-lm="ask" data-q="${escAttr(s)}">${escHtml(s)}</button>`).join('')}</div>`}
@@ -1041,7 +1060,7 @@ async function lmAsk (question) {
   const paint = () => {
     const msgs = document.querySelectorAll('#lmThread .lm-msg.assistant');
     const el = msgs[msgs.length - 1];
-    if (el) el.innerHTML = lmMarkdown(answer.content) || '<p class="lm-wait">Thinking&hellip;</p>';
+    if (el) el.innerHTML = lmRender(answer.content, `${key}-${thread.indexOf(answer)}`) || '<p class="lm-wait">Thinking&hellip;</p>';
   };
   let finish = null;
   let sawDone = false;
@@ -1176,6 +1195,12 @@ $('main').addEventListener('click', (e) => {
   else if (b.dataset.lm === 'ask') lmAsk(b.dataset.q);
   else if (b.dataset.lm === 'stop' && lmBusy) lmBusy.abort();
 });
+// Remember which spoilers were opened so streaming re-renders don't snap them shut.
+$('main').addEventListener('toggle', (e) => {
+  const d = e.target;
+  if (!d.dataset || !d.dataset.spoiler) return;
+  if (d.open) lmOpenSpoilers.add(d.dataset.spoiler); else lmOpenSpoilers.delete(d.dataset.spoiler);
+}, true);
 $('main').addEventListener('submit', (e) => {
   if (e.target.id !== 'lmForm') return;
   e.preventDefault();

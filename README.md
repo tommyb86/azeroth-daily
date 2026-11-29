@@ -43,7 +43,7 @@ A tale must end within its era, so it never spoils a later dose. Tales unlock in
 
 ## Loremaster
 
-Each story ends with an Ask the loremaster box. It calls [OpenRouter](https://openrouter.ai) straight from the browser with the reader's own API key, which is stored only in that browser's local storage and sent only to openrouter.ai. The prompt includes the reader's progress, the current page and the names they have met, and tells the model never to reveal anything past the furthest era they have reached. With no key saved, the box just offers setup.
+Each story ends with an Ask the loremaster box. It calls [OpenRouter](https://openrouter.ai) straight from the browser with the reader's own API key, which is stored only in that browser's local storage and sent only to openrouter.ai. The prompt includes the reader's progress, the current page and the names they have met, and tells the model to answer anything, putting whatever lies past the furthest era they have reached inside spoiler blocks that the page hides behind a tap-to-reveal warning. With no key saved, the box just offers setup.
 
 ## Build
 
