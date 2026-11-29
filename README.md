@@ -41,6 +41,10 @@ Tales are side stories about the people, villains, quests and legendary objects 
 
 A tale must end within its era, so it never spoils a later dose. Tales unlock in file order, so add new ones with the next free number and never renumber or rename existing files: that would change which tales readers already have unlocked. Tales unlock at most one a day, and only once the reader has reached that era; after the last dose they carry on one a day until every tale is told.
 
+## Loremaster
+
+Each story ends with an Ask the loremaster box. It calls [OpenRouter](https://openrouter.ai) straight from the browser with the reader's own API key, which is stored only in that browser's local storage and sent only to openrouter.ai. The prompt includes the reader's progress, the current page and the names they have met, and tells the model never to reveal anything past the furthest era they have reached. With no key saved, the box just offers setup.
+
 ## Build
 
 ```sh

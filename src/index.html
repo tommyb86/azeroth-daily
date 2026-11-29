@@ -277,6 +277,43 @@ dialog.who-card::backdrop { background: rgba(5, 8, 14, 0.55); }
 .recall-score { margin: 0.4rem 0 0.25rem; font: 700 1.5rem/1.2 var(--font-display); }
 .recall-note { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
 
+
+/* Loremaster */
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.lm {
+  max-width: var(--measure); margin: 2.5rem 0 0; padding: 1.1rem 1.25rem 1.1rem;
+  border: 1px solid var(--line); border-top: 3px solid var(--rune); border-radius: 4px; background: var(--surface);
+}
+.lm .label { color: var(--rune); }
+.lm-intro { margin: 0.4rem 0 0.6rem; color: var(--muted); }
+.lm-thread { display: grid; gap: 0.75rem; margin: 0.6rem 0 0.25rem; }
+.lm-thread:empty { display: none; }
+.lm-msg p { margin: 0 0 0.7em; }
+.lm-msg p:last-child { margin-bottom: 0; }
+.lm-msg.user { justify-self: end; max-width: 85%; padding: 0.5rem 0.8rem; border-radius: 12px 12px 2px 12px; background: color-mix(in srgb, var(--rune) 16%, var(--bg)); }
+.lm-msg.assistant { padding-left: 0.85rem; border-left: 2px solid color-mix(in srgb, var(--rune) 45%, transparent); }
+.lm-wait { color: var(--muted); font-style: italic; }
+.lm-suggest { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.2rem; }
+.lm-suggest .who-pill { text-align: left; }
+.lm-form { margin-top: 0.75rem; }
+.lm-form textarea {
+  width: 100%; min-height: 3.2rem; padding: 0.6rem 0.75rem; border: 1px solid var(--line); border-radius: 4px; resize: vertical;
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 1rem;
+}
+.lm-form textarea:focus { outline: 2px solid var(--rune); outline-offset: 1px; }
+.lm-actions, .lm-buttons { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.5rem; }
+.lm-settings { font-size: 0.9rem; }
+.lm-send { padding: 0.45rem 1.1rem; border: 0; border-radius: 999px; background: var(--rune); color: var(--bg); font-weight: 700; cursor: pointer; }
+.lm-send:hover { filter: brightness(1.1); }
+.lm-help { margin: 0 0 1rem; color: var(--muted); }
+.lm-field { display: grid; gap: 0.3rem; margin-bottom: 0.85rem; font: 700 0.85rem/1.2 var(--font-label); letter-spacing: 0.04em; color: var(--muted); }
+.lm-field[hidden] { display: none; }
+.lm-field input, .lm-field select {
+  padding: 0.55rem 0.7rem; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink);
+  font: 400 1rem/1.3 var(--font-body); letter-spacing: 0;
+}
+.lm-error { min-height: 1.2em; margin: 0 0 0.5rem; color: #c9664f; font-size: 0.95rem; }
+
 /* Parallax sky: fixed layers behind the page that drift at different speeds as you scroll. */
 .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; --sy: 0; }
 .sky > * { position: absolute; left: 0; right: 0; will-change: transform; }
@@ -357,6 +394,10 @@ dialog.who-card::backdrop { background: rgba(5, 8, 14, 0.55); }
 <dialog class="who-card" id="whoCard" aria-labelledby="whoName">
   <button type="button" class="who-close" id="whoClose" aria-label="Close">&times;</button>
   <div id="whoBody"></div>
+</dialog>
+<dialog class="who-card" id="lmSettings" aria-labelledby="lmSettingsTitle">
+  <button type="button" class="who-close" id="lmClose" aria-label="Close">&times;</button>
+  <div id="lmSettingsBody"></div>
 </dialog>
 <script>
 const DATA = /*__DATA__*/null;
@@ -482,6 +523,7 @@ function doseView (n) {
     <div class="eyebrow label"><span class="day">day ${n}</span><span>${d.era}</span><span>${d.minutes} min read</span></div>
     ${storyBody(d)}
     ${n === open ? taleCard() + '<section class="recall" id="recall" aria-label="Daily recall"></section>' : ''}
+    <section class="lm" id="lm" aria-label="Ask the loremaster"></section>
     <nav class="pager" aria-label="Other days">
       ${prev ? `<a class="nav-link" href="#day-${n - 1}"><span class="label">&larr; day ${n - 1}</span><span class="t">${prev.title}</span></a>` : '<span></span>'}
       ${nextHtml}
@@ -507,6 +549,7 @@ function taleView (k) {
     <div class="eyebrow label"><span class="day">tale ${k}</span><span>${d.era}</span><span>${d.who}</span><span>${d.minutes} min read</span></div>
     ${storyBody(d)}
     ${k === topen && rawDay() > N ? '<section class="recall" id="recall" aria-label="Daily recall"></section>' : ''}
+    <section class="lm" id="lm" aria-label="Ask the loremaster"></section>
     <nav class="pager" aria-label="Other tales">
       ${prev ? `<a class="nav-link" href="#tale-${k - 1}"><span class="label">&larr; previous tale</span><span class="t">${prev.title}</span></a>` : `<a class="nav-link" href="#day-${unlocked()}"><span class="label">&larr; back to</span><span class="t">Today’s story</span></a>`}
       ${nextHtml}
@@ -825,9 +868,10 @@ function recallAction (btn) {
 }
 
 function afterRender (from) {
+  currentFrom = from;
   linkNames();
   renderRecall();
-  currentFrom = from;
+  renderLM();
 }
 let currentFrom = null;
 
@@ -843,6 +887,244 @@ $('main').addEventListener('keydown', (e) => {
 });
 $('whoCard').addEventListener('click', (e) => {
   if (e.target === $('whoCard') || e.target.closest('#whoClose') || e.target.closest('.who-list a')) closeWho();
+});
+
+// ---------- Loremaster: ask questions with your own OpenRouter key (stored only on this device) ----------
+const LMKEY = 'azeroth-daily.loremaster';
+const LM_MODELS = [
+  ['anthropic/claude-sonnet-5.5', 'Claude Sonnet 5.5 (recommended)'],
+  ['anthropic/claude-haiku-5.5', 'Claude Haiku 5.5 (cheapest, quick)'],
+  ['anthropic/claude-fable-5.2', 'Claude Fable 5.2 (best, priciest)']
+];
+const lmLoad = () => { try { const v = JSON.parse(localStorage.getItem(LMKEY)); if (v && v.key) return v; } catch (e) {} return null; };
+const lmSave = (v) => { try { if (v) localStorage.setItem(LMKEY, JSON.stringify(v)); else localStorage.removeItem(LMKEY); } catch (e) {} };
+const lmThreads = {}; // "dose3" -> [{ role, content }]
+let lmBusy = null;
+const escHtml = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const lmMarkdown = (s) => escHtml(s).trim()
+  .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+  .replace(/(^|[^*])\*([^*\n]+)\*/g, '$1<em>$2</em>')
+  .split(/\n{2,}/).map((p) => `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+
+function lmSystemPrompt (from) {
+  const open = unlocked();
+  const topen = talesOpen();
+  const era = epochs[eraReached(rawDay())];
+  const page = from ? itemOf(from) : null;
+  const items = openItems();
+  const glossary = [];
+  const seen = new Set();
+  items.forEach((a) => itemOf(a).terms.forEach(([t, def]) => {
+    const n = plain(t);
+    if (!seen.has(n)) { seen.add(n); glossary.push(`${n}: ${plain(def)}`); }
+  }));
+  return `You are the Loremaster of Azeroth Daily, a site that teaches newcomers World of Warcraft lore one short story a day. You answer the reader's questions like a warm, knowledgeable storyteller.
+
+READER'S PROGRESS
+They have read chronicle chapters 1 to ${open} of ${N} and ${topen} of ${T} tales. The furthest era they have reached is "${era}". The eras in order are: ${epochs.join(', ')}.
+${page ? `They are reading the ${from.kind === 'dose' ? 'chronicle chapter' : 'tale'} "${page.title}" (era: ${page.era}).` : ''}
+
+SPOILER RULES (most important)
+- Never reveal events, fates, twists or characters from eras after "${era}", even in passing or as a hint about who someone "will become".
+- If answering fully would need later events, answer with what is known up to "${era}" and say kindly that the rest of that story is still ahead of them on the site.
+- Only if the reader explicitly asks for spoilers, start with a one-line spoiler warning and then answer.
+
+ACCURACY
+- Use canon Warcraft lore (games, official novels, comics, Warcraft Chronicle), preferring the current version when sources conflict.
+- Say plainly when something is uncertain, disputed or was retconned. Never invent quotes, names or events.
+- You may go beyond the site's text, within the spoiler rules.
+
+STYLE
+- Plain words for a newcomer; explain any term they would not know.
+- Usually 60 to 180 words, in short paragraphs. Bold key names with **double asterisks**. No headings. Use a list only if asked.
+- British spelling. Stay on Warcraft lore; politely steer other topics back.
+
+${page ? `TEXT OF THE CURRENT PAGE
+${page.title}
+${plain(page.story.replace(/<\/p>/g, '\n\n'))}
+Why it matters: ${plain(page.why)}
+` : ''}
+TITLES THEY HAVE READ
+${items.map((a) => `- ${itemOf(a).title} (${itemOf(a).era})`).join('\n')}
+
+NAMES THEY HAVE MET
+${glossary.join('\n')}`;
+}
+
+function lmSuggestions (from) {
+  if (!from) return ['What should I know before I start?', 'Who are the Titans?', 'What is the Horde?'];
+  const d = itemOf(from);
+  const names = d.terms.map(([t]) => plain(t));
+  return [
+    names[0] ? `Tell me more about ${names[0]}` : 'Tell me more about this',
+    names[1] ? `Explain ${names[1]} simply` : 'Explain this simply',
+    'What is the most surprising detail here?'
+  ];
+}
+
+function renderLM () {
+  const box = $('lm');
+  if (!box) return;
+  const from = currentFrom;
+  const cfg = lmLoad();
+  if (!cfg) {
+    box.innerHTML = `
+      <p class="label">ask the loremaster</p>
+      <p class="lm-intro">Ask anything about this story or the world around it. Answers stay within what you have unlocked, so nothing gets spoiled.</p>
+      <button type="button" class="textbtn" data-lm="settings">Set up with your OpenRouter key</button>`;
+    return;
+  }
+  const key = from ? from.kind + from.n : 'home';
+  const thread = lmThreads[key] || [];
+  box.innerHTML = `
+    <p class="label">ask the loremaster</p>
+    <div class="lm-thread" id="lmThread">${thread.map((m) => `<div class="lm-msg ${m.role}">${m.role === 'user' ? `<p>${escHtml(m.content)}</p>` : lmMarkdown(m.content) || '<p class="lm-wait">Thinking&hellip;</p>'}</div>`).join('')}</div>
+    ${thread.length ? '' : `<div class="lm-suggest">${lmSuggestions(from).map((s) => `<button type="button" class="who-pill" data-lm="ask" data-q="${escAttr(s)}">${escHtml(s)}</button>`).join('')}</div>`}
+    <form class="lm-form" id="lmForm">
+      <label class="visually-hidden" for="lmInput">Your question</label>
+      <textarea id="lmInput" rows="2" maxlength="600" placeholder="Ask about this story&hellip;"${lmBusy ? ' disabled' : ''}></textarea>
+      <div class="lm-actions">
+        <button type="button" class="textbtn lm-settings" data-lm="settings">Settings</button>
+        ${lmBusy ? '<button type="button" class="lm-send" data-lm="stop">Stop</button>' : '<button type="submit" class="lm-send">Ask</button>'}
+      </div>
+    </form>`;
+}
+
+async function lmAsk (question) {
+  const cfg = lmLoad();
+  if (!cfg || lmBusy || !question.trim()) return;
+  const from = currentFrom;
+  const key = from ? from.kind + from.n : 'home';
+  const thread = (lmThreads[key] ||= []);
+  thread.push({ role: 'user', content: question.trim() });
+  const answer = { role: 'assistant', content: '' };
+  thread.push(answer);
+  const ctrl = new AbortController();
+  lmBusy = ctrl;
+  renderLM();
+  const paint = () => {
+    const msgs = document.querySelectorAll('#lmThread .lm-msg.assistant');
+    const el = msgs[msgs.length - 1];
+    if (el) el.innerHTML = lmMarkdown(answer.content) || '<p class="lm-wait">Thinking&hellip;</p>';
+  };
+  try {
+    const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+      method: 'POST',
+      signal: ctrl.signal,
+      headers: {
+        Authorization: `Bearer ${cfg.key}`,
+        'Content-Type': 'application/json',
+        'HTTP-Referer': location.origin + location.pathname,
+        'X-Title': 'Azeroth Daily'
+      },
+      body: JSON.stringify({
+        model: cfg.model || LM_MODELS[0][0],
+        stream: true,
+        max_tokens: 800,
+        messages: [{ role: 'system', content: lmSystemPrompt(from) }, ...thread.slice(0, -1).slice(-12)]
+      })
+    });
+    if (!res.ok) {
+      let msg = `${res.status}`;
+      try { const j = await res.json(); msg = j.error?.message || msg; } catch (e) {}
+      throw new Error(res.status === 401 ? 'OpenRouter rejected the key. Check it in Settings.'
+        : res.status === 402 ? 'Your OpenRouter account is out of credit.'
+          : res.status === 429 ? 'Too many questions at once. Try again in a moment.'
+            : `OpenRouter error: ${msg}`);
+    }
+    const reader = res.body.getReader();
+    const dec = new TextDecoder();
+    let buf = '';
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += dec.decode(value, { stream: true });
+      let nl;
+      while ((nl = buf.indexOf('\n')) >= 0) {
+        const line = buf.slice(0, nl).trim();
+        buf = buf.slice(nl + 1);
+        if (!line.startsWith('data:')) continue;
+        const data = line.slice(5).trim();
+        if (data === '[DONE]') continue;
+        try {
+          const j = JSON.parse(data);
+          if (j.error) throw new Error(`OpenRouter error: ${j.error.message || 'unknown'}`);
+          const delta = j.choices?.[0]?.delta?.content;
+          if (delta) { answer.content += delta; paint(); }
+        } catch (e) { if (e.message.startsWith('OpenRouter')) throw e; }
+      }
+    }
+    if (!answer.content) answer.content = 'The loremaster had nothing to say. Try asking another way.';
+  } catch (e) {
+    if (e.name === 'AbortError') answer.content += answer.content ? '\n\n*(stopped)*' : '*(stopped)*';
+    else answer.content = `*${e.message}*`;
+  } finally {
+    lmBusy = null;
+    renderLM();
+    const t = $('lmThread');
+    if (t && t.lastElementChild) t.lastElementChild.scrollIntoView({ block: 'nearest' });
+  }
+}
+
+function lmOpenSettings () {
+  const cfg = lmLoad() || {};
+  const model = cfg.model || LM_MODELS[0][0];
+  const custom = !LM_MODELS.some(([id]) => id === model);
+  $('lmSettingsBody').innerHTML = `
+    <p class="label">loremaster settings</p>
+    <h2 id="lmSettingsTitle">Your OpenRouter key</h2>
+    <p class="lm-help">The loremaster runs on your own <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a> account, so you pay per question. Your key is saved only on this device and sent only to openrouter.ai.</p>
+    <label class="lm-field">API key
+      <input id="lmKey" type="password" autocomplete="off" spellcheck="false" placeholder="sk-or-..." value="${escAttr(cfg.key || '')}">
+    </label>
+    <label class="lm-field">Model
+      <select id="lmModel">${LM_MODELS.map(([id, name]) => `<option value="${id}"${id === model ? ' selected' : ''}>${name}</option>`).join('')}<option value="custom"${custom ? ' selected' : ''}>Other OpenRouter model…</option></select>
+    </label>
+    <label class="lm-field" id="lmCustomWrap"${custom ? '' : ' hidden'}>Model ID
+      <input id="lmCustom" type="text" autocomplete="off" spellcheck="false" placeholder="provider/model" value="${custom ? escAttr(model) : ''}">
+    </label>
+    <p class="lm-error" id="lmError" role="alert"></p>
+    <div class="lm-buttons">
+      ${cfg.key ? '<button type="button" class="textbtn" data-lmset="remove">Remove key</button>' : '<span></span>'}
+      <button type="button" class="lm-send" data-lmset="save">Save</button>
+    </div>`;
+  const dlg = $('lmSettings');
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function lmCloseSettings () { const d = $('lmSettings'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
+
+$('lmSettings').addEventListener('change', (e) => {
+  if (e.target.id === 'lmModel') $('lmCustomWrap').hidden = e.target.value !== 'custom';
+});
+$('lmSettings').addEventListener('click', (e) => {
+  if (e.target === $('lmSettings') || e.target.closest('#lmClose')) { lmCloseSettings(); return; }
+  const b = e.target.closest('[data-lmset]');
+  if (!b) return;
+  if (b.dataset.lmset === 'remove') { lmSave(null); lmCloseSettings(); renderLM(); return; }
+  const key = $('lmKey').value.trim();
+  const sel = $('lmModel').value;
+  const model = sel === 'custom' ? $('lmCustom').value.trim() : sel;
+  if (!key) { $('lmError').textContent = 'Paste your OpenRouter API key first.'; return; }
+  if (!/^[\w.-]+\/[\w.:-]+$/.test(model)) { $('lmError').textContent = 'Model IDs look like provider/model, for example anthropic/claude-sonnet-5.5.'; return; }
+  lmSave({ key, model });
+  lmCloseSettings();
+  renderLM();
+});
+$('main').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-lm]');
+  if (!b) return;
+  if (b.dataset.lm === 'settings') lmOpenSettings();
+  else if (b.dataset.lm === 'ask') lmAsk(b.dataset.q);
+  else if (b.dataset.lm === 'stop' && lmBusy) lmBusy.abort();
+});
+$('main').addEventListener('submit', (e) => {
+  if (e.target.id !== 'lmForm') return;
+  e.preventDefault();
+  const q = $('lmInput').value;
+  lmAsk(q);
+});
+$('main').addEventListener('keydown', (e) => {
+  if (e.target.id === 'lmInput' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); lmAsk(e.target.value); }
 });
 
 function resetIdle () {
