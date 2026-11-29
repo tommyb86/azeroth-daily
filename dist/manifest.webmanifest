@@ -1,0 +1,15 @@
+{
+  "name": "Azeroth Daily",
+  "short_name": "Azeroth Daily",
+  "description": "One short, beginner-friendly piece of Warcraft lore every day, told in the order it happened.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0d1118",
+  "theme_color": "#0d1118",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync, readdirSync, mkdirSync } from 'node:fs'
+import { readFileSync, writeFileSync, readdirSync, mkdirSync, cpSync } from 'node:fs'
 
 const EPOCHS = [
   'Primer', 'Creation', 'Ancient Kalimdor', 'Age of Kingdoms', 'Orcish Wars',
@@ -89,5 +89,6 @@ const doses = files.map((f) => parse(f, readFileSync(`lore/${f}`, 'utf8')))
 const template = readFileSync('src/index.html', 'utf8')
 const data = JSON.stringify({ epochs: EPOCHS, doses }).replace(/</g, '\\u003c')
 mkdirSync('dist', { recursive: true })
+cpSync('src/static', 'dist', { recursive: true })
 writeFileSync('dist/index.html', template.replace('/*__DATA__*/null', data))
 console.log(`Built ${doses.length} doses → dist/index.html`)
