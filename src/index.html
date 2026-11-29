@@ -293,6 +293,7 @@ dialog.who-card::backdrop { background: rgba(5, 8, 14, 0.55); }
 .lm-msg.user { justify-self: end; max-width: 85%; padding: 0.5rem 0.8rem; border-radius: 12px 12px 2px 12px; background: color-mix(in srgb, var(--rune) 16%, var(--bg)); }
 .lm-msg.assistant { padding-left: 0.85rem; border-left: 2px solid color-mix(in srgb, var(--rune) 45%, transparent); }
 .lm-wait { color: var(--muted); font-style: italic; }
+.lm-note { margin-top: 0.5em !important; color: var(--muted); font-size: 0.92rem; font-style: italic; }
 .lm-suggest { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 0.2rem; }
 .lm-suggest .who-pill { text-align: left; }
 .lm-form { margin-top: 0.75rem; }
@@ -980,7 +981,11 @@ function renderLM () {
   const thread = lmThreads[key] || [];
   box.innerHTML = `
     <p class="label">ask the loremaster</p>
-    <div class="lm-thread" id="lmThread">${thread.map((m) => `<div class="lm-msg ${m.role}">${m.role === 'user' ? `<p>${escHtml(m.content)}</p>` : lmMarkdown(m.content) || '<p class="lm-wait">Thinking&hellip;</p>'}</div>`).join('')}</div>
+    <div class="lm-thread" id="lmThread">${thread.map((m, i) => `<div class="lm-msg ${m.role}">${m.role === 'user'
+      ? `<p>${escHtml(m.content)}</p>`
+      : (lmMarkdown(m.content) || (m.note ? '' : '<p class="lm-wait">Thinking&hellip;</p>')) +
+        (m.note ? `<p class="lm-note">${escHtml(m.note)}</p>` : '') +
+        (m.more && i === thread.length - 1 && !lmBusy ? '<button type="button" class="who-pill" data-lm="ask" data-q="Please carry on from where you stopped.">Carry on</button>' : '')}</div>`).join('')}</div>
     ${thread.length ? '' : `<div class="lm-suggest">${lmSuggestions(from).map((s) => `<button type="button" class="who-pill" data-lm="ask" data-q="${escAttr(s)}">${escHtml(s)}</button>`).join('')}</div>`}
     <form class="lm-form" id="lmForm">
       <label class="visually-hidden" for="lmInput">Your question</label>
@@ -1009,6 +1014,16 @@ async function lmAsk (question) {
     const el = msgs[msgs.length - 1];
     if (el) el.innerHTML = lmMarkdown(answer.content) || '<p class="lm-wait">Thinking&hellip;</p>';
   };
+  let finish = null;
+  let sawDone = false;
+  // History for the model: skip turns whose answer never arrived.
+  const history = [];
+  const prior = thread.slice(0, -1);
+  prior.forEach((m, i) => {
+    if (m.role === 'user' && prior[i + 1] && !prior[i + 1].content) return;
+    if (m.role === 'assistant' && !m.content) return;
+    history.push({ role: m.role, content: m.content });
+  });
   try {
     const res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
       method: 'POST',
@@ -1022,8 +1037,9 @@ async function lmAsk (question) {
       body: JSON.stringify({
         model: cfg.model || LM_MODELS[0][0],
         stream: true,
-        max_tokens: 800,
-        messages: [{ role: 'system', content: lmSystemPrompt(from) }, ...thread.slice(0, -1).slice(-12)]
+        // Generous cap: some cheaper models spend tokens reasoning before they answer.
+        max_tokens: 2500,
+        messages: [{ role: 'system', content: lmSystemPrompt(from) }, ...history.slice(-12)]
       })
     });
     if (!res.ok) {
@@ -1047,19 +1063,28 @@ async function lmAsk (question) {
         buf = buf.slice(nl + 1);
         if (!line.startsWith('data:')) continue;
         const data = line.slice(5).trim();
-        if (data === '[DONE]') continue;
+        if (data === '[DONE]') { sawDone = true; continue; }
         try {
           const j = JSON.parse(data);
           if (j.error) throw new Error(`OpenRouter error: ${j.error.message || 'unknown'}`);
-          const delta = j.choices?.[0]?.delta?.content;
+          const choice = j.choices?.[0];
+          if (choice?.finish_reason) finish = choice.finish_reason;
+          const delta = choice?.delta?.content;
           if (delta) { answer.content += delta; paint(); }
         } catch (e) { if (e.message.startsWith('OpenRouter')) throw e; }
       }
     }
-    if (!answer.content) answer.content = 'The loremaster had nothing to say. Try asking another way.';
+    if (finish === 'length') {
+      answer.note = answer.content ? 'Cut off at the length limit.' : 'The model used up its length limit thinking. Ask again, or pick another model in Settings.';
+      answer.more = !!answer.content;
+    } else if (!finish && !sawDone) {
+      answer.note = 'The connection dropped before the answer finished (this happens if you switch apps mid-answer). Ask again to retry.';
+    } else if (!answer.content) {
+      answer.note = 'The loremaster had nothing to say. Try asking another way.';
+    }
   } catch (e) {
-    if (e.name === 'AbortError') answer.content += answer.content ? '\n\n*(stopped)*' : '*(stopped)*';
-    else answer.content = `*${e.message}*`;
+    // Keep whatever arrived before the error.
+    answer.note = e.name === 'AbortError' ? 'Stopped.' : e.message;
   } finally {
     lmBusy = null;
     renderLM();
