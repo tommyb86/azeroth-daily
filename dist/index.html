@@ -170,12 +170,12 @@ button { font: inherit; color: inherit; }
 .codex-era h3 { margin: 0 0 0.4rem; color: var(--accent); }
 .codex ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 .codex li { border-bottom: 1px solid var(--line); }
-.codex li a, .codex li span {
+.codex li > a, .codex li > span {
   display: grid; grid-template-columns: 3.5rem 1fr auto; gap: 0.75rem; align-items: baseline;
   padding: 0.6rem 0; text-decoration: none; color: var(--ink);
 }
 .codex li a:hover .ct { color: var(--accent); }
-.codex li span { color: var(--locked); }
+.codex li > span { color: var(--locked); }
 .codex .cd { font: 700 0.8rem/1 var(--font-label); letter-spacing: 0.06em; color: var(--muted); font-variant-numeric: tabular-nums; }
 .codex .ct { font: 700 1.2rem/1.3 var(--font-display); min-width: 0; }
 .codex .cm { font-size: 0.85rem; color: var(--muted); }
@@ -189,9 +189,61 @@ button { font: inherit; color: inherit; }
   .dose, .codex { animation: rise 0.45s ease-out both; }
   @keyframes rise { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
 }
+
+/* Parallax sky: fixed layers behind the page that drift at different speeds as you scroll. */
+.sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; --sy: 0; }
+.sky > * { position: absolute; left: 0; right: 0; will-change: transform; }
+.sky .stars { top: 0; height: 260vh; transform: translate3d(0, calc(var(--sy) * -0.06px), 0); opacity: 0.18; }
+.sky .glow {
+  top: 1.5rem; left: auto; right: 12%; width: 9rem; height: 9rem; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 55%, transparent) 0 34%, color-mix(in srgb, var(--accent) 14%, transparent) 36%, transparent 70%);
+  transform: translate3d(0, calc(var(--sy) * -0.1px), 0);
+  opacity: max(0, calc(0.9 - var(--sy) / 900));
+}
+.sky .ridge { top: 0; height: clamp(13rem, 34vh, 19rem); opacity: max(0, calc(1 - var(--sy) / 650)); }
+.sky .ridge svg { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; display: block; }
+.sky .r1 { transform: translate3d(0, calc(var(--sy) * -0.12px), 0); }
+.sky .r2 { transform: translate3d(0, calc(var(--sy) * -0.28px), 0); }
+.sky .r3 { transform: translate3d(0, calc(var(--sy) * -0.48px), 0); }
+.sky .r1 path { fill: color-mix(in srgb, var(--rune) 13%, var(--bg)); }
+.sky .r2 path { fill: color-mix(in srgb, var(--rune) 20%, var(--bg)); }
+.sky .r3 path { fill: color-mix(in srgb, var(--ink) 12%, var(--bg)); }
+.sky .ridge::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 30%; background: linear-gradient(transparent, var(--bg)); }
+.sky .motes { top: 0; height: 300vh; transform: translate3d(0, calc(var(--sy) * -0.7px), 0); }
+.sky .mote {
+  position: absolute; width: var(--s); height: var(--s); border-radius: 50%;
+  background: var(--accent); box-shadow: 0 0 calc(var(--s) * 3) var(--accent); opacity: 0.35;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .sky .stars { opacity: 0.85; } }
+:root[data-theme="dark"] .sky .stars { opacity: 0.85; }
+
+.masthead { padding-top: clamp(5.5rem, 20vh, 10rem); }
+.masthead .brand { text-shadow: 0 1px 12px var(--bg); }
+
+/* Content depth: headings drift a touch slower than the text, sections rise into place. */
+.dose > :is(.eyebrow, h2, .place), .codex > :is(h2, p) { transform: translate3d(0, calc(var(--hy, 0) * 1px), 0); }
+.reveal { opacity: 0; transform: translate3d(0, 28px, 0); transition: opacity 0.7s ease-out, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
+.reveal.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .sky .mote { animation: float var(--d) ease-in-out infinite alternate; }
+  @keyframes float { to { translate: var(--dx) var(--dy); opacity: 0.12; } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky > *, .dose > *, .codex > * { transform: none !important; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
 </style>
 </head>
 <body>
+<div class="sky" id="sky" aria-hidden="true">
+  <svg class="stars" id="stars" preserveAspectRatio="xMidYMin slice"></svg>
+  <div class="glow"></div>
+  <div class="ridge r1"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path/></svg></div>
+  <div class="ridge r2"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path/></svg></div>
+  <div class="ridge r3"><svg viewBox="0 0 1200 400" preserveAspectRatio="none"><path/></svg></div>
+  <div class="motes" id="motes"></div>
+</div>
 <div class="wrap">
   <header class="masthead">
     <h1 class="brand"><a href="#today">Azeroth <span>Daily</span></a></h1>
@@ -365,6 +417,72 @@ resetIdle();
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) route(); });
 route();
+</script>
+<script>
+// Parallax: build the sky once, then feed scroll position to CSS through --sy on each animation frame.
+(function () {
+  const sky = document.getElementById('sky');
+  let seed = 7;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+
+  // Ridges: jagged mountain lines, the nearer ones lower and rougher.
+  const ridges = [[150, 70, 22], [205, 85, 18], [262, 70, 14]];
+  sky.querySelectorAll('.ridge path').forEach((p, i) => {
+    const [base, amp, step] = ridges[i];
+    let d = `M0 400 L0 ${base}`, y = base;
+    for (let x = 0; x <= 1200; x += 1200 / step) {
+      y = base - amp * Math.abs(Math.sin(x / (170 + i * 60) + i * 2)) - rnd() * amp * 0.45;
+      d += ` L${x.toFixed(0)} ${y.toFixed(0)}`;
+    }
+    p.setAttribute('d', d + ' L1200 400 Z');
+  });
+
+  // Stars and motes.
+  const stars = document.getElementById('stars');
+  stars.setAttribute('viewBox', '0 0 1000 2600');
+  let s = '';
+  for (let i = 0; i < 260; i++) {
+    s += `<circle cx="${(rnd() * 1000).toFixed(1)}" cy="${(rnd() * 2600).toFixed(1)}" r="${(0.6 + rnd() * rnd() * 1.8).toFixed(2)}" fill="currentColor" opacity="${(0.3 + rnd() * 0.7).toFixed(2)}"/>`;
+  }
+  stars.innerHTML = s;
+  stars.style.color = 'var(--ink)';
+  const motes = document.getElementById('motes');
+  for (let i = 0; i < 22; i++) {
+    const m = document.createElement('span');
+    m.className = 'mote';
+    m.style.cssText = `left:${rnd() * 100}%;top:${rnd() * 100}%;--s:${(2 + rnd() * 3).toFixed(1)}px;--d:${(5 + rnd() * 7).toFixed(1)}s;--dx:${(rnd() * 40 - 20).toFixed(0)}px;--dy:${(-20 - rnd() * 40).toFixed(0)}px`;
+    motes.appendChild(m);
+  }
+
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  // Scroll feed.
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const y = Math.max(0, window.scrollY);
+    sky.style.setProperty('--sy', y.toFixed(1));
+    const h = document.getElementById('main');
+    if (h) h.style.setProperty('--hy', (-Math.min(y * 0.12, 36)).toFixed(1));
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  update();
+
+  // Reveal sections as they scroll in; re-armed whenever the dose re-renders.
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  const arm = () => {
+    document.querySelectorAll('.remember, .why, .names, .pager, .codex-era').forEach((el) => {
+      if (el.classList.contains('reveal')) return;
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+    update();
+  };
+  new MutationObserver(arm).observe(document.getElementById('main'), { childList: true });
+  arm();
+})();
 </script>
 </body>
 </html>
