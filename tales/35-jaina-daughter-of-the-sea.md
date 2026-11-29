@@ -31,3 +31,8 @@ Jaina faced her past and her mother, and was named Lord Admiral of Kul Tiras.
 - **Daelin Proudmoore**: Jaina's father, killed fighting the Horde.
 - **Kul Tiras**: Island kingdom famous for its navy.
 - **Tidesages**: Kul Tiran priests who wield the power of the sea.
+
+## Go deeper
+
+- **Play**: The Alliance War Campaign in Battle for Azeroth.
+- **Watch**: The Daughter of the Sea animated short, in Battle for Azeroth.

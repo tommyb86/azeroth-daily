@@ -32,3 +32,9 @@ Saurfang lost the duel but won the Horde back from Sylvanas.
 - **Teldrassil**: The night elves' world tree, burned on Sylvanas's orders.
 - **Mak'gora**: The orcs' sacred duel to the death.
 - **Sylvanas Windrunner**: Warchief of the Horde during the Fourth War.
+
+## Go deeper
+
+- **Play**: The Horde War Campaign in Battle for Azeroth.
+- **Read**: A Good War, a short story by Robert Brooks.
+- **Watch**: The Reckoning cinematic, in Battle for Azeroth.

@@ -24,3 +24,8 @@ Destroying the Well stopped the Legion but shattered the world.
 - **Tyrande Whisperwind**: High priestess of Elune.
 - **Illidan Stormrage**: Malfurion's ambitious twin brother.
 - **The Sundering**: The breaking of the ancient continent.
+
+## Go deeper
+
+- **Play**: The Well of Eternity dungeon in Cataclysm.
+- **Read**: The War of the Ancients trilogy, novels by Richard A. Knaak.

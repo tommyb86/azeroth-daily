@@ -32,3 +32,7 @@ Magni tried to speak with the earth and turned to diamond, leaving Ironforge to 
 - **Moira Thaurissan**: Magni's daughter and queen of the Dark Iron dwarves.
 - **Council of Three Hammers**: Ironforge's ruling council of three dwarf clans.
 - **Earthen**: Titan-made beings of stone, ancestors of the dwarves.
+
+## Go deeper
+
+- **Read**: The Shattering: Prelude to Cataclysm, a novel by Christie Golden.

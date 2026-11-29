@@ -26,3 +26,7 @@ Demons corrupted the orcs with blood and fel magic and turned them into a weapon
 - **Ner'zhul**: The elder shaman who was first deceived.
 - **Grommash Hellscream**: The first chieftain to drink demon blood.
 - **Fel**: The green, corrupting magic of demons.
+
+## Go deeper
+
+- **Read**: Rise of the Horde, a novel by Christie Golden.

@@ -24,3 +24,8 @@ Three dwarf clans split, and one accidentally unleashed the Fire Lord.
 - **Bronzebeard clan**: Rulers of Ironforge.
 - **Dark Iron clan**: Dwarves enslaved by Ragnaros.
 - **Ragnaros**: The elemental Firelord.
+
+## Go deeper
+
+- **Play**: The Blackrock Depths dungeon and the Molten Core raid in original World of Warcraft.
+- **Read**: World of Warcraft: Chronicle, a three-volume lore history by Blizzard Entertainment.

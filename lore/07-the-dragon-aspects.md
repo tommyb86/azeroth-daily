@@ -28,3 +28,7 @@ Five Aspects guard the world, and one of them became Deathwing.
 - **Neltharion**: The black Aspect, later known as Deathwing.
 - **Dragon Soul**: The artifact Deathwing used to betray his kin.
 - **Emerald Dream**: A primal dream-realm mirroring Azeroth.
+
+## Go deeper
+
+- **Read**: The Demon Soul, a novel by Richard A. Knaak.

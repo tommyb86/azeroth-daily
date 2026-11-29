@@ -24,3 +24,8 @@ Varian fell, Sylvanas became Warchief, and the Legion was finally defeated on Ar
 - **Anduin Wrynn**: Varian's son and new King of Stormwind.
 - **Argus**: The Legion's homeworld.
 - **Silithus**: The desert where Sargeras struck Azeroth.
+
+## Go deeper
+
+- **Play**: The Broken Shore opening scenario and the Antorus, the Burning Throne raid in Legion.
+- **Watch**: The Legion opening cinematic.

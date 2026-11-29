@@ -32,3 +32,7 @@ Garona, the half-orc spy, killed King Llane against her own will under the Shado
 - **Llane Wrynn**: King of Stormwind during the First War.
 - **Medivh**: The mage of Karazhan who secretly aided the Horde.
 - **Gul'dan**: Orc warlock and master of the Shadow Council.
+
+## Go deeper
+
+- **Read**: The Last Guardian, a novel by Jeff Grubb.

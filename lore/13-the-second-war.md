@@ -24,3 +24,8 @@ United humans, elves, dwarves and gnomes beat the Horde and locked the orcs in c
 - **Orgrim Doomhammer**: Warchief of the Horde in the Second War.
 - **Turalyon**: The paladin who won the war after Lothar fell.
 - **Alexstrasza**: The red Aspect, enslaved by the Dragonmaw.
+
+## Go deeper
+
+- **Play**: Warcraft II: Tides of Darkness.
+- **Read**: Tides of Darkness, a novel by Aaron Rosenberg.

@@ -33,3 +33,8 @@ Loken murdered his brother's wife at Yogg-Saron's urging and his brother's grief
 - **Sif**: Thorim's wife, murdered by Loken.
 - **Ulduar**: The titan city in Northrend built to imprison Yogg-Saron.
 - **Yogg-Saron**: The Old God imprisoned beneath Ulduar.
+
+## Go deeper
+
+- **Play**: The Storm Peaks questlines and the Ulduar raid in Wrath of the Lich King.
+- **Read**: World of Warcraft: Chronicle Volume 1, a history by Blizzard Entertainment.

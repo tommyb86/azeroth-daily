@@ -33,3 +33,7 @@ Brought back from death, Illidan refused to be the Light's weapon and chose to g
 - **Xe'ra**: Naaru who wanted to make Illidan her Lightforged champion.
 - **Argus**: Homeworld of the draenei and seat of the Burning Legion.
 - **Sargeras**: Dark titan who led the Burning Legion.
+
+## Go deeper
+
+- **Play**: The Argus campaign and the Antorus, the Burning Throne raid in Legion.

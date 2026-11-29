@@ -24,3 +24,8 @@ The Old Gods are imprisoned, not dead, and they still whisper.
 - **Black Empire**: The ancient realm ruled by the Old Gods.
 - **N'Zoth**: An Old God sealed beneath the sea.
 - **Yogg-Saron**: An Old God imprisoned in Ulduar.
+
+## Go deeper
+
+- **Play**: The Temple of Ahn'Qiraj raid in original World of Warcraft.
+- **Read**: World of Warcraft: Chronicle Volume 1, a lore history by Blizzard Entertainment.

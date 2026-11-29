@@ -32,3 +32,8 @@ Muradin warned Arthas that Frostmourne was cursed, and the blade struck him down
 - **Frostmourne**: The cursed runeblade hidden in Northrend.
 - **Arthas Menethil**: Prince of Lordaeron, driven by vengeance.
 - **Mal'Ganis**: The dreadlord Arthas followed to Northrend.
+
+## Go deeper
+
+- **Play**: The Humans campaign in Warcraft III: Reign of Chaos.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.

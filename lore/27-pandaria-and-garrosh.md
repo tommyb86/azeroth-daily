@@ -24,3 +24,9 @@ Garrosh destroyed Theramore, abused an Old God's heart and was overthrown.
 - **Sha**: Monsters born from negative emotions.
 - **Theramore**: Jaina's city, destroyed by Garrosh.
 - **Siege of Orgrimmar**: The battle that ended Garrosh's rule.
+
+## Go deeper
+
+- **Play**: The Siege of Orgrimmar raid in Mists of Pandaria.
+- **Read**: Tides of War, a novel by Christie Golden.
+- **Watch**: The Mists of Pandaria opening cinematic.

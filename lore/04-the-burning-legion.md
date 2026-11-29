@@ -24,3 +24,7 @@ Sargeras turned on the Titans and built a demon army to burn everything.
 - **Archimonde**: The Legion's brutal warlord.
 - **Velen**: Eredar prophet who refused the Legion and led the draenei.
 - **Twisting Nether**: The chaotic realm between worlds where demons dwell.
+
+## Go deeper
+
+- **Read**: World of Warcraft: Chronicle Volume 1, a lore history by Blizzard Entertainment.

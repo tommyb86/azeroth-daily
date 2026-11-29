@@ -24,3 +24,8 @@ The draenei fled the Legion for millennia and joined the Alliance after crashing
 - **Naaru**: Beings of holy Light.
 - **Exodar**: The draenei's crashed ship and city.
 - **Argus**: The eredar homeworld, taken by the Legion.
+
+## Go deeper
+
+- **Play**: The Draenei starting zone on Azuremyst Isle in The Burning Crusade.
+- **Read**: Rise of the Horde, a novel by Christie Golden.

@@ -24,3 +24,8 @@ A slave raised by humans freed his people and remade the Horde.
 - **Durotan**: Thrall's father, chieftain of the Frostwolf clan.
 - **Aedelas Blackmoore**: The human who enslaved Thrall.
 - **Shamanism**: Orc spiritual magic, working with the elements.
+
+## Go deeper
+
+- **Play**: The Old Hillsbrad Foothills dungeon, in the Caverns of Time in The Burning Crusade.
+- **Read**: Lord of the Clans, a novel by Christie Golden.

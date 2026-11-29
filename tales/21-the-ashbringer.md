@@ -34,3 +34,7 @@ Renault Mograine murdered his father with the holy Ashbringer, and the betrayal 
 - **Renault Mograine**: Alexandros's elder son, who betrayed him.
 - **Ashbringer**: Holy sword that slew the undead, later corrupted.
 - **Scarlet Crusade**: Zealous human order sworn to destroy the undead.
+
+## Go deeper
+
+- **Read**: World of Warcraft: Ashbringer, a comic by Micky Neilson.

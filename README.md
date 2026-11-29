@@ -20,9 +20,14 @@ Story paragraphs.
 ## Key names
 
 - **Name**: Short definition.
+
+## Go deeper
+
+- **Play**: The Culling of Stratholme, a dungeon in Wrath of the Lich King.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.
 ```
 
-The era must match one of the eras listed in `build.mjs`.
+The era must match one of the eras listed in `build.mjs`. Go deeper is optional: one to three lines (Play, Read, Watch, in that order) pointing to where the story can be seen in the games, novels, comics or cinematics. Only cite titles you are sure of.
 
 ## Writing a tale
 

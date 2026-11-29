@@ -36,3 +36,8 @@ The Alliance heroes closed the Dark Portal from Draenor's side and were lost wit
 - **Alleria Windrunner**: High elf ranger and Turalyon's beloved.
 - **Khadgar**: Archmage who destroyed the Dark Portal from the far side.
 - **Ner'zhul**: Orc shaman whose portals tore Draenor apart.
+
+## Go deeper
+
+- **Play**: The Alliance campaign in Warcraft II: Beyond the Dark Portal.
+- **Read**: Beyond the Dark Portal, a novel by Aaron Rosenberg and Christie Golden.

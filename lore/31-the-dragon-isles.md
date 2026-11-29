@@ -24,3 +24,8 @@ The dragons returned home, defeated their primal ancestors and planted a new Wor
 - **Primal Incarnates**: Ancient elemental dragons.
 - **Dracthyr**: A dragon race created by Neltharion.
 - **Amirdrassil**: The new World Tree on Mount Hyjal.
+
+## Go deeper
+
+- **Play**: The Amirdrassil, the Dream's Hope raid in Dragonflight.
+- **Watch**: The Dragonflight opening cinematic.

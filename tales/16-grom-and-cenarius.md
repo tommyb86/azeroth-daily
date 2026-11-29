@@ -35,3 +35,7 @@ Grom drank demon blood to kill Cenarius, then gave his life to slay Mannoroth an
 - **Mannoroth**: Demon whose blood cursed the orcs.
 - **Gorehowl**: Grom's great axe.
 - **Demon Fall Canyon**: The Ashenvale gorge where Mannoroth died.
+
+## Go deeper
+
+- **Play**: The Orcs campaign in Warcraft III: Reign of Chaos.

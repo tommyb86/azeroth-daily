@@ -36,3 +36,9 @@ Uther the Lightbringer died defending his king's ashes from the student he had r
 - **Arthas Menethil**: Fallen prince, now a death knight of the Lich King.
 - **Terenas Menethil**: King of Lordaeron, murdered by his son.
 - **Order of the Silver Hand**: The order of human paladins founded to fight with the Light.
+
+## Go deeper
+
+- **Play**: The Undead campaign in Warcraft III: Reign of Chaos.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.
+- **Watch**: The cinematic of Arthas's return to Lordaeron, in Warcraft III: Reign of Chaos.

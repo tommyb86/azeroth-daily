@@ -24,3 +24,8 @@ To stop the plague, Prince Arthas slaughtered his own people.
 - **Uther the Lightbringer**: Arthas's mentor.
 - **Jaina Proudmoore**: Sorceress and Arthas's friend.
 - **Mal'Ganis**: A dreadlord behind the plague.
+
+## Go deeper
+
+- **Play**: The Human campaign in Warcraft III: Reign of Chaos.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.

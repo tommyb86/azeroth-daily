@@ -24,3 +24,9 @@ Sylvanas burned Teldrassil, N'Zoth rose and fell, and the Horde moved to rule by
 - **Teldrassil**: The night elf World Tree that Sylvanas burned.
 - **Heart of Azeroth**: An artifact powered by Azerite.
 - **N'Zoth**: The Old God freed by Azshara.
+
+## Go deeper
+
+- **Play**: The Battle for Lordaeron scenario and the Ny'alotha, the Waking City raid in Battle for Azeroth.
+- **Read**: Before the Storm, a novel by Christie Golden.
+- **Watch**: The Battle for Azeroth opening cinematic.

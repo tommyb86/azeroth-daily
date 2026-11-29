@@ -32,3 +32,7 @@ The Frostwolf chieftain refused the demon's blood and was murdered for speaking 
 - **Draka**: Durotan's wife, a fierce Frostwolf warrior.
 - **Gul'dan**: Orc warlock who bound the Horde to the demons.
 - **Frostwolf clan**: An orc clan that refused the demon blood.
+
+## Go deeper
+
+- **Read**: Lord of the Clans, a novel by Christie Golden.

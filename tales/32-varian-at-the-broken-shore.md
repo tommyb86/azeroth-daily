@@ -32,3 +32,8 @@ Varian gave his life on the Broken Shore so his soldiers could escape.
 - **Genn Greymane**: Worgen king who blamed Sylvanas for the retreat.
 - **Anduin Wrynn**: Varian's son, who inherited the throne.
 - **Shalamayne**: Varian's sword, passed to Anduin.
+
+## Go deeper
+
+- **Play**: The Broken Shore opening scenario in Legion.
+- **Watch**: The Legion opening cinematic, in Legion.

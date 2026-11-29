@@ -24,3 +24,9 @@ Deathwing broke the world; the united Aspects ended him and lost their powers.
 - **Deepholm**: The elemental plane of earth.
 - **Twilight's Hammer**: A doomsday cult serving the Old Gods.
 - **Garrosh Hellscream**: Thrall's successor as Warchief.
+
+## Go deeper
+
+- **Play**: The Dragon Soul raid in Cataclysm.
+- **Read**: Thrall: Twilight of the Aspects, a novel by Christie Golden.
+- **Watch**: The Cataclysm opening cinematic.

@@ -24,3 +24,8 @@ Arthas fell in Icecrown, and Bolvar took his place to keep the Scourge in check.
 - **Ashbringer**: A legendary holy sword.
 - **Bolvar Fordragon**: Alliance hero who became the new Lich King.
 - **Helm of Domination**: The crown of the Lich King.
+
+## Go deeper
+
+- **Play**: The Icecrown Citadel raid in Wrath of the Lich King.
+- **Watch**: The Wrathgate cinematic, in Wrath of the Lich King.

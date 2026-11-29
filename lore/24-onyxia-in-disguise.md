@@ -24,3 +24,8 @@ Lady Prestor was Onyxia, a black dragon pulling Stormwind's strings.
 - **Nefarian**: Deathwing's son, ruler of Blackwing Lair.
 - **Varian Wrynn**: King of Stormwind.
 - **Chromatic dragon**: A dragon combining the powers of several dragonflights.
+
+## Go deeper
+
+- **Play**: The Onyxia's Lair and Blackwing Lair raids in original World of Warcraft.
+- **Read**: World of Warcraft, a comic series by Walter Simonson.

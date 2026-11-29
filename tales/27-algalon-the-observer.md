@@ -32,3 +32,7 @@ A titan judge came to erase Azeroth, and mortal heroes changed his mind.
 - **Ulduar**: Titan city in Northrend and prison of Yogg-Saron.
 - **Yogg-Saron**: Old God whose corruption tainted Ulduar.
 - **Re-origination**: The titans' process of wiping a world to remake it.
+
+## Go deeper
+
+- **Play**: The Ulduar raid in Wrath of the Lich King.

@@ -32,3 +32,7 @@ Jaina let Thrall's Horde fight her father to save the peace, and grieved when he
 - **Daelin Proudmoore**: Jaina's father, Lord Admiral of Kul Tiras.
 - **Theramore**: Jaina's city on the coast of Dustwallow Marsh.
 - **Rexxar**: Beastmaster who killed Daelin in battle.
+
+## Go deeper
+
+- **Play**: The Founding of Durotar bonus campaign in Warcraft III: The Frozen Throne.

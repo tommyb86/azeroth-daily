@@ -24,3 +24,8 @@ Arthas killed and enslaved Sylvanas; she broke free and led the Forsaken.
 - **Forsaken**: Undead who regained their free will.
 - **Undercity**: The Forsaken city beneath Lordaeron's ruins.
 - **Banshee**: An undead elven spirit.
+
+## Go deeper
+
+- **Play**: The Undead campaigns in Warcraft III: Reign of Chaos and The Frozen Throne.
+- **Read**: Sylvanas, a novel by Christie Golden.

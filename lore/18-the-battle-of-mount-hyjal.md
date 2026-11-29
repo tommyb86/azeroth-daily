@@ -24,3 +24,8 @@ Former enemies united at Hyjal and destroyed Archimonde.
 - **Mannoroth**: The demon whose blood corrupted the orcs.
 - **Archimonde**: The Legion warlord slain at Hyjal.
 - **Medivh**: The returned Guardian who brought the races together.
+
+## Go deeper
+
+- **Play**: The Orc and Night Elf campaigns in Warcraft III: Reign of Chaos.
+- **Watch**: The ending cinematic of Warcraft III: Reign of Chaos.

@@ -26,3 +26,8 @@ Orcs built Orgrimmar, tauren and trolls joined the Horde, and Jaina founded Ther
 - **Cairne Bloodhoof**: Wise chieftain of the tauren.
 - **Vol'jin**: Leader of the Darkspear trolls.
 - **Teldrassil**: The second World Tree, home of Darnassus.
+
+## Go deeper
+
+- **Play**: The Founding of Durotar bonus campaign in Warcraft III: The Frozen Throne.
+- **Read**: Cycle of Hatred, a novel by Keith R. A. DeCandido.

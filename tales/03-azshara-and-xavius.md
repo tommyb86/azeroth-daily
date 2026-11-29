@@ -32,3 +32,7 @@ A queen who wanted to be a goddess invited demons into her world.
 - **Xavius**: Azshara's counsellor and leader of the Highborne sorcerers.
 - **Highborne**: The night elf noble caste of arcane sorcerers.
 - **Sargeras**: The fallen titan who leads the Burning Legion.
+
+## Go deeper
+
+- **Read**: The Well of Eternity, a novel by Richard A. Knaak.

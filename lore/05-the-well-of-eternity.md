@@ -24,3 +24,8 @@ The night elves' magical empire shone so brightly it drew the Burning Legion to 
 - **Queen Azshara**: Ruler of the ancient night elf empire.
 - **Highborne**: Azshara's magic-obsessed nobility.
 - **Well of Eternity**: A lake of pure magical power.
+
+## Go deeper
+
+- **Play**: The Well of Eternity dungeon in Cataclysm.
+- **Read**: The Well of Eternity, a novel by Richard A. Knaak.

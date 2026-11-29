@@ -32,3 +32,8 @@ At the Wrathgate a traitor's plague killed friend and foe, and the Undercity had
 - **Dranosh Saurfang**: Son of Varok Saurfang and leader of the Horde force.
 - **Grand Apothecary Putress**: Forsaken alchemist who unleashed the new plague.
 - **Varimathras**: Dreadlord who seized the Undercity from Sylvanas.
+
+## Go deeper
+
+- **Play**: The Wrathgate questline in Dragonblight and the Battle for the Undercity in Wrath of the Lich King.
+- **Watch**: The Wrathgate cinematic, in Wrath of the Lich King.

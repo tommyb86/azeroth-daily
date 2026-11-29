@@ -24,3 +24,7 @@ Exiled Highborne built Quel'Thalas around the magical Sunwell.
 - **Quel'Thalas**: The elven kingdom in the north of the Eastern Kingdoms.
 - **Sunwell**: The magical fountain powering Quel'Thalas.
 - **Amani**: The forest trolls who opposed the elves.
+
+## Go deeper
+
+- **Read**: World of Warcraft: Chronicle, a three-volume lore history by Blizzard Entertainment.

@@ -31,3 +31,8 @@ The troll Garrosh tried to kill ended up leading the Horde in his place.
 - **Zalazane**: Witch doctor who enslaved the Darkspear and took the Echo Isles.
 - **Garrosh Hellscream**: Warchief who ordered Vol'jin's assassination.
 - **Shadow hunter**: A troll priest-warrior who works with the spirits.
+
+## Go deeper
+
+- **Play**: The troll starting zone on the Echo Isles in Cataclysm and the Siege of Orgrimmar raid in Mists of Pandaria.
+- **Read**: Vol'jin: Shadows of the Horde, a novel by Michael A. Stackpole.

@@ -34,3 +34,8 @@ For ten thousand years, Maiev Shadowsong stood guard over the imprisoned Illidan
 - **Illidan Stormrage**: Malfurion's brother, imprisoned for creating a new Well.
 - **Watchers**: Night elf wardens who guard dangerous prisoners.
 - **Barrow Deeps**: The underground prison beneath Mount Hyjal.
+
+## Go deeper
+
+- **Play**: The Night Elves campaign in Warcraft III: Reign of Chaos.
+- **Read**: World of Warcraft: Chronicle Volume 1, a history by Blizzard Entertainment.

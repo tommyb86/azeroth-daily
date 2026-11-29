@@ -32,3 +32,8 @@ The spider-king Anub'arak died fighting the Lich King, then guided Arthas to his
 - **Azjol-Nerub**: Underground kingdom of the nerubians in Northrend.
 - **Nerubians**: A race of intelligent spider-people.
 - **Frozen Throne**: The Lich King's seat of ice atop Icecrown.
+
+## Go deeper
+
+- **Play**: The Undead campaign in Warcraft III: The Frozen Throne.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.

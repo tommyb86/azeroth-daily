@@ -24,3 +24,9 @@ A trapped orc spirit became the Lich King, and Arthas became his vessel.
 - **Frostmourne**: The soul-stealing sword Arthas claimed.
 - **Frozen Throne**: The Lich King's seat in Icecrown.
 - **Death knight**: An undead warrior serving the Lich King.
+
+## Go deeper
+
+- **Play**: The Undead campaigns in Warcraft III: Reign of Chaos and The Frozen Throne.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.
+- **Watch**: The ending cinematic of Warcraft III: The Frozen Throne.

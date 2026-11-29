@@ -216,6 +216,67 @@ a.tale-card:hover { border-color: var(--rune); }
   @keyframes rise { from { transform: translateY(6px); opacity: 0.4; } to { transform: none; opacity: 1; } }
 }
 
+
+/* Who's who: tappable names and their card. */
+.who { cursor: pointer; text-decoration: underline; text-decoration-style: dotted; text-decoration-color: color-mix(in srgb, var(--accent) 70%, transparent); text-underline-offset: 0.18em; text-decoration-thickness: 1.5px; }
+.who:hover { color: var(--accent); }
+.names dt.who { text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+dialog.who-card {
+  width: min(30rem, calc(100vw - 32px)); max-height: min(80vh, 40rem); padding: 1.25rem 1.25rem 1rem; margin: auto;
+  border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink);
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.5); overflow: auto;
+}
+dialog.who-card::backdrop { background: rgba(5, 8, 14, 0.55); }
+@media (max-width: 520px) {
+  dialog.who-card { margin: auto 0 0; width: 100vw; max-width: 100vw; border-radius: 12px 12px 0 0; padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px)); }
+}
+.who-card h2 { margin: 0.2rem 0 0.4rem; font: 700 2rem/1.1 var(--font-display); }
+.who-card .who-def { margin: 0 0 1.1rem; font-size: 1.1rem; }
+.who-card h3 { margin: 0 0 0.35rem; }
+.who-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.who-list li { border-bottom: 1px solid var(--line); }
+.who-list a { display: grid; grid-template-columns: 4rem 1fr; gap: 0.6rem; align-items: baseline; padding: 0.5rem 0; color: var(--ink); text-decoration: none; }
+.who-list a:hover span:last-child { color: var(--accent); }
+.who-list .cd { font: 700 0.75rem/1 var(--font-label); letter-spacing: 0.06em; color: var(--muted); }
+.who-list li.here .cd { color: var(--accent); }
+.who-more { margin: 0.75rem 0 0; color: var(--muted); font-size: 0.95rem; font-style: italic; }
+.who-close { position: sticky; float: right; top: 0; margin: -0.4rem -0.4rem 0 0; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 50%; background: transparent; color: var(--muted); font-size: 1.5rem; line-height: 1; cursor: pointer; }
+.who-close:hover { color: var(--ink); background: var(--accent-soft); }
+.who-index { list-style: none; margin: 0; padding: 0.4rem 0 0; display: flex; flex-wrap: wrap; gap: 0.4rem; border-top: 1px solid var(--line); }
+.who-pill { padding: 0.3rem 0.7rem; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; font-size: 0.95rem; }
+.who-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Go deeper */
+.deeper { max-width: var(--measure); margin-block: 2rem 0; }
+.deeper h3 { margin: 0 0 0.5rem; }
+.deeper ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.deeper li { display: grid; grid-template-columns: 4rem 1fr; gap: 0.6rem; padding: 0.55rem 0; border-bottom: 1px solid var(--line); }
+.deeper .kind { font: 700 0.8rem/1.9 var(--font-label); letter-spacing: 0.06em; text-transform: lowercase; color: var(--accent); }
+
+/* Daily recall */
+.recall {
+  max-width: var(--measure); margin: 2.5rem 0 0; padding: 1.1rem 1.25rem 1.25rem;
+  border: 1px solid var(--line); border-top: 3px solid var(--accent); border-radius: 4px; background: var(--surface);
+}
+.recall:empty { display: none; }
+.recall .label { color: var(--accent); }
+.recall-q { margin: 0.4rem 0 0.5rem; font: 700 1.3rem/1.3 var(--font-display); }
+.recall-clue { margin: 0 0 1rem; padding-left: 0.9rem; border-left: 2px solid var(--accent-soft); color: var(--ink); font-style: italic; }
+.recall-options { display: grid; gap: 0.5rem; }
+.recall-opt {
+  text-align: left; padding: 0.7rem 0.9rem; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--bg); cursor: pointer; font-size: 1.05rem; line-height: 1.3;
+}
+.recall-opt:hover:not(:disabled) { border-color: var(--accent); }
+.recall-opt:disabled { cursor: default; }
+.recall-opt.right { border-color: var(--success, #3f8f5a); background: color-mix(in srgb, #3f8f5a 16%, var(--bg)); }
+.recall-opt.wrong { border-color: #b4553f; background: color-mix(in srgb, #b4553f 14%, var(--bg)); }
+.recall-opt.dim { opacity: 0.55; }
+.recall-feedback { margin: 0.9rem 0 0.75rem; }
+.recall-next { width: 100%; text-align: right; }
+.recall-score { margin: 0.4rem 0 0.25rem; font: 700 1.5rem/1.2 var(--font-display); }
+.recall-note { margin: 0 0 0.75rem; color: var(--muted); font-size: 0.95rem; }
+
 /* Parallax sky: fixed layers behind the page that drift at different speeds as you scroll. */
 .sky { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; --sy: 0; }
 .sky > * { position: absolute; left: 0; right: 0; will-change: transform; }
@@ -275,6 +336,7 @@ a.tale-card:hover { border-color: var(--rune); }
     <h1 class="brand"><a href="#today">Azeroth <span>Daily</span></a></h1>
     <div class="progress">
       <span class="label">day <b id="dayNum">1</b> of <b id="dayTotal">1</b></span>
+      <a class="label" href="#names">names</a>
       <a class="label" href="#codex">codex</a>
     </div>
   </header>
@@ -292,6 +354,10 @@ a.tale-card:hover { border-color: var(--rune); }
   </footer>
 </div>
 
+<dialog class="who-card" id="whoCard" aria-labelledby="whoName">
+  <button type="button" class="who-close" id="whoClose" aria-label="Close">&times;</button>
+  <div id="whoBody"></div>
+</dialog>
 <script>
 const DATA = /*__DATA__*/null;
 const { epochs, doses, tales } = DATA;
@@ -372,7 +438,8 @@ function storyBody (d) {
     <div class="story">${d.story}</div>
     <aside class="remember"><span class="label">remember</span><p>${d.remember}</p></aside>
     <section class="why"><h3 class="label">why it matters</h3>${d.why}</section>
-    <section class="names"><h3 class="label">key names</h3><dl>${d.terms.map(([t, def]) => `<dt>${t}</dt><dd>${def}</dd>`).join('')}</dl></section>`;
+    <section class="names"><h3 class="label">key names</h3><dl>${d.terms.map(([t, def]) => `<dt>${t}</dt><dd>${def}</dd>`).join('')}</dl></section>
+    ${d.deeper && d.deeper.length ? `<section class="deeper"><h3 class="label">go deeper</h3><ul>${d.deeper.map(([k, t]) => `<li><span class="kind">${k}</span><span>${t}</span></li>`).join('')}</ul></section>` : ''}`;
 }
 
 // The "next" box when the next item is still locked: a countdown if it opens tomorrow, plus a way to read early.
@@ -414,7 +481,7 @@ function doseView (n) {
   <article class="dose">
     <div class="eyebrow label"><span class="day">day ${n}</span><span>${d.era}</span><span>${d.minutes} min read</span></div>
     ${storyBody(d)}
-    ${n === open ? taleCard() : ''}
+    ${n === open ? taleCard() + '<section class="recall" id="recall" aria-label="Daily recall"></section>' : ''}
     <nav class="pager" aria-label="Other days">
       ${prev ? `<a class="nav-link" href="#day-${n - 1}"><span class="label">&larr; day ${n - 1}</span><span class="t">${prev.title}</span></a>` : '<span></span>'}
       ${nextHtml}
@@ -439,6 +506,7 @@ function taleView (k) {
   <article class="dose tale">
     <div class="eyebrow label"><span class="day">tale ${k}</span><span>${d.era}</span><span>${d.who}</span><span>${d.minutes} min read</span></div>
     ${storyBody(d)}
+    ${k === topen && rawDay() > N ? '<section class="recall" id="recall" aria-label="Daily recall"></section>' : ''}
     <nav class="pager" aria-label="Other tales">
       ${prev ? `<a class="nav-link" href="#tale-${k - 1}"><span class="label">&larr; previous tale</span><span class="t">${prev.title}</span></a>` : `<a class="nav-link" href="#day-${unlocked()}"><span class="label">&larr; back to</span><span class="t">Today’s story</span></a>`}
       ${nextHtml}
@@ -493,7 +561,12 @@ function route () {
   const m = hash.match(/^day-(\d+)$/);
   const t = hash.match(/^tale-(\d+)$/);
   let html;
-  if (hash === 'codex') {
+  let from = null;
+  if (hash === 'names') {
+    html = namesView();
+    document.title = 'Who’s Who · Azeroth Daily';
+    renderTimeline(open, 'dose');
+  } else if (hash === 'codex') {
     html = codexView();
     document.title = 'Codex · Azeroth Daily';
     renderTimeline(open, 'dose');
@@ -501,15 +574,18 @@ function route () {
     // After the chronicle ends, "today" is the newest tale.
     const k = t ? Math.min(topen, Math.max(1, Number(t[1]))) : topen;
     html = taleView(k);
+    from = { kind: 'tale', n: k };
     document.title = `${tales[k - 1].title} · Azeroth Daily`;
     renderTimeline(k, 'tale');
   } else {
     const current = m ? Math.min(open, Math.max(1, Number(m[1]))) : open;
     html = doseView(current);
+    from = { kind: 'dose', n: current };
     document.title = `${doses[current - 1].title} · Azeroth Daily`;
     renderTimeline(current, 'dose');
   }
   $('main').innerHTML = html;
+  afterRender(from);
   clearInterval(timer);
   tickCountdown();
   timer = setInterval(tickCountdown, 1000);
@@ -527,6 +603,246 @@ $('main').addEventListener('click', (e) => {
 $('eras').addEventListener('click', (e) => {
   const b = e.target.closest('.tick.open');
   if (b) location.hash = b.dataset.tale ? `tale-${b.dataset.tale}` : `day-${b.dataset.day}`;
+});
+
+// ---------- Who's who: every key name, linked across stories, never showing what is still locked ----------
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').trim();
+const WHO = new Map(); // name -> [{ kind, n, def }]
+function addWho (name, kind, n, def) {
+  if (!WHO.has(name)) WHO.set(name, []);
+  const list = WHO.get(name);
+  const hit = list.find((a) => a.kind === kind && a.n === n);
+  if (hit) { if (def && !hit.def) hit.def = def; } else list.push({ kind, n, def });
+}
+[['dose', doses], ['tale', tales]].forEach(([kind, items]) => items.forEach((d, i) => d.terms.forEach(([t, def]) => addWho(plain(t), kind, i + 1, def))));
+[['dose', doses], ['tale', tales]].forEach(([kind, items]) => items.forEach((d, i) => {
+  for (const m of (d.story + d.why).matchAll(/<strong>(.*?)<\/strong>/g)) {
+    const name = plain(m[1]);
+    if (WHO.has(name)) addWho(name, kind, i + 1, null);
+  }
+}));
+const itemOf = (a) => a.kind === 'dose' ? doses[a.n - 1] : tales[a.n - 1];
+const dayOf = (a) => a.kind === 'dose' ? a.n : taleDay(a.n);
+const isOpen = (a) => dayOf(a) <= rawDay();
+const hrefOf = (a) => a.kind === 'dose' ? `#day-${a.n}` : `#tale-${a.n}`;
+const labelOf = (a) => a.kind === 'dose' ? `day ${a.n}` : 'tale';
+const escAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+function whoInfo (name) {
+  const all = (WHO.get(name) || []).slice().sort((a, b) => dayOf(a) - dayOf(b));
+  const open = all.filter(isOpen);
+  const withDef = open.filter((a) => a.def);
+  return { open, locked: all.length - open.length, def: withDef.length ? withDef[withDef.length - 1].def : null };
+}
+const knownName = (name) => WHO.has(name) && whoInfo(name).open.length > 0;
+
+// Turn bold names and key-name terms in the current view into buttons that open their card.
+function linkNames () {
+  $('main').querySelectorAll('.story strong, .why strong, .names dt').forEach((el) => {
+    const name = plain(el.innerHTML);
+    if (!knownName(name)) return;
+    el.classList.add('who');
+    el.dataset.who = name;
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+  });
+}
+
+function openWho (name, from) {
+  const { open, locked, def } = whoInfo(name);
+  if (!open.length) return;
+  const dlg = $('whoCard');
+  $('whoBody').innerHTML = `
+    <p class="label">who&rsquo;s who</p>
+    <h2 id="whoName">${escAttr(name)}</h2>
+    ${def ? `<p class="who-def">${def}</p>` : ''}
+    <h3 class="label">appears in</h3>
+    <ul class="who-list">${open.map((a) => `<li${from && from.kind === a.kind && from.n === a.n ? ' class="here"' : ''}><a href="${hrefOf(a)}"><span class="cd">${labelOf(a)}</span><span>${itemOf(a).title}</span></a></li>`).join('')}</ul>
+    ${locked ? `<p class="who-more">${locked === 1 ? 'One more story' : `${locked} more stories`} still to unlock.</p>` : ''}`;
+  if (typeof dlg.showModal === 'function') dlg.showModal(); else dlg.setAttribute('open', '');
+}
+function closeWho () { const d = $('whoCard'); if (d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
+
+function namesView () {
+  const names = [...WHO.keys()].filter(knownName).sort((a, b) => a.localeCompare(b));
+  const groups = {};
+  names.forEach((n) => { const k = n[0].toUpperCase(); (groups[k] ||= []).push(n); });
+  return `
+  <section class="codex whos">
+    <h2>Who&rsquo;s Who</h2>
+    <p>Every person, place and thing you have met so far: ${names.length} names. Tap one to see what it is and every story it appears in.</p>
+    ${Object.keys(groups).map((k) => `
+      <div class="codex-era">
+        <h3 class="label">${k}</h3>
+        <ul class="who-index">${groups[k].map((n) => `<li><button type="button" class="who-pill" data-who="${escAttr(n)}">${escAttr(n)}</button></li>`).join('')}</ul>
+      </div>`).join('')}
+  </section>`;
+}
+
+// ---------- Daily recall: three quick questions a day, spaced repetition on what you have unlocked ----------
+const RKEY = 'azeroth-daily.recall';
+const BOX_DAYS = [0, 1, 2, 4, 8, 16, 32];
+function loadRecall () {
+  try { const v = JSON.parse(localStorage.getItem(RKEY)); if (v && v.cards && v.days) return v; } catch (e) {}
+  return { cards: {}, days: {} };
+}
+function saveRecall (s) { try { localStorage.setItem(RKEY, JSON.stringify(s)); } catch (e) {} }
+const todayIso = () => iso(localDate(new Date()));
+const addDays = (isoStr, n) => { const [y, m, d] = isoStr.split('-').map(Number); return iso(new Date(y, m - 1, d + n)); };
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+function openItems () {
+  const out = [];
+  for (let n = 1; n <= unlocked(); n++) out.push({ kind: 'dose', n });
+  for (let k = 1; k <= talesOpen(); k++) out.push({ kind: 'tale', n: k });
+  return out.sort((a, b) => dayOf(a) - dayOf(b));
+}
+// All quizzable cards from unlocked stories, newest first.
+function cardPool () {
+  const cards = [];
+  openItems().reverse().forEach((a) => {
+    const d = itemOf(a);
+    d.terms.forEach(([t, def]) => cards.push({ id: `t:${a.kind}${a.n}:${plain(t)}`, type: 'term', a, name: plain(t), def }));
+    if (d.remember) cards.push({ id: `r:${a.kind}${a.n}`, type: 'remember', a, text: d.remember });
+  });
+  return cards;
+}
+function makeQuestion (card, pool) {
+  if (card.type === 'term') {
+    const others = shuffle([...new Set(pool.filter((c) => c.type === 'term' && c.name !== card.name).map((c) => c.name))]).slice(0, 3);
+    if (!others.length) return null;
+    return { id: card.id, prompt: 'Which name fits?', clue: card.def, answer: card.name, options: shuffle([card.name, ...others]), href: hrefOf(card.a), from: itemOf(card.a).title };
+  }
+  const title = itemOf(card.a).title;
+  const others = shuffle([...new Set(pool.filter((c) => c.type === 'remember' && itemOf(c.a).title !== title).map((c) => itemOf(c.a).title))]).slice(0, 3);
+  if (!others.length) return null;
+  return { id: card.id, prompt: 'Which story taught you this?', clue: card.text, answer: title, options: shuffle([title, ...others]), href: hrefOf(card.a), from: title };
+}
+function pickQuestions (s, count, exclude = []) {
+  const today = todayIso();
+  const pool = cardPool();
+  const due = pool.filter((c) => s.cards[c.id] && s.cards[c.id].due <= today && !exclude.includes(c.id))
+    .sort((a, b) => (s.cards[a.id].box - s.cards[b.id].box) || s.cards[a.id].due.localeCompare(s.cards[b.id].due));
+  const fresh = pool.filter((c) => !s.cards[c.id] && !exclude.includes(c.id));
+  const chosen = [];
+  const used = new Set();
+  const itemKey = (c) => c.a.kind + c.a.n;
+  // Take the first card from a story not used yet in this set (so clues don't give each other away).
+  const take = (list) => {
+    let i = list.findIndex((c) => !used.has(itemKey(c)));
+    if (i < 0) i = 0;
+    const [c] = list.splice(i, 1);
+    used.add(itemKey(c));
+    return c;
+  };
+  // Mix due reviews with new cards from the newest stories; keep at least one new card when there is one.
+  while (chosen.length < count && (due.length || fresh.length)) {
+    const wantFresh = fresh.length && (!due.length || chosen.length === count - 1 && !chosen.some((c) => !s.cards[c.id]));
+    chosen.push(take(wantFresh ? fresh : due));
+  }
+  // Nothing due and nothing new (e.g. extra practice): fall back to the least-known cards.
+  if (chosen.length < count) {
+    pool.filter((c) => !chosen.includes(c) && !exclude.includes(c.id))
+      .sort((a, b) => (s.cards[a.id]?.box || 0) - (s.cards[b.id]?.box || 0))
+      .slice(0, count - chosen.length).forEach((c) => chosen.push(c));
+  }
+  return chosen.map((c) => makeQuestion(c, pool)).filter(Boolean);
+}
+function streak (s) {
+  let n = 0, d = todayIso();
+  if (!s.days[d] || !s.days[d].finished) d = addDays(d, -1);
+  while (s.days[d] && s.days[d].finished) { n++; d = addDays(d, -1); }
+  return n;
+}
+function todaySession (s) {
+  const t = todayIso();
+  if (!s.days[t] || !s.days[t].qs || !s.days[t].qs.length) {
+    const qs = pickQuestions(s, 3);
+    s.days[t] = { qs, at: 0, picks: [], finished: false, score: 0 };
+    saveRecall(s);
+  }
+  return s.days[t];
+}
+
+function renderRecall () {
+  const box = $('recall');
+  if (!box) return;
+  const s = loadRecall();
+  const day = todaySession(s);
+  if (!day.qs.length) { box.innerHTML = ''; return; }
+  const total = day.qs.length;
+  if (day.at >= total) {
+    const st = streak(s);
+    box.innerHTML = `
+      <p class="label">daily recall &middot; done</p>
+      <p class="recall-score">${day.score} of ${total} today${st > 1 ? ` &middot; ${st}-day streak` : ''}</p>
+      <p class="recall-note">Questions you miss come back sooner; ones you know drift further apart.</p>
+      <button type="button" class="textbtn" data-recall="more">Practise three more</button>`;
+    return;
+  }
+  const q = day.qs[day.at];
+  const picked = day.picks[day.at];
+  const answered = picked !== undefined && picked !== null;
+  box.innerHTML = `
+    <p class="label">daily recall &middot; ${day.at + 1} of ${total}</p>
+    <p class="recall-q">${q.prompt}</p>
+    <blockquote class="recall-clue">${q.clue}</blockquote>
+    <div class="recall-options">${q.options.map((o, i) => {
+      const cls = !answered ? '' : o === q.answer ? ' right' : i === picked ? ' wrong' : ' dim';
+      return `<button type="button" class="recall-opt${cls}" data-recall="pick" data-i="${i}"${answered ? ' disabled' : ''}>${o}</button>`;
+    }).join('')}</div>
+    ${answered ? `
+      <p class="recall-feedback" aria-live="polite">${q.options[picked] === q.answer ? 'Right.' : `It was <strong>${q.answer}</strong>.`} From <a href="${q.href}">${q.from}</a>.</p>
+      <button type="button" class="nav-link recall-next" data-recall="next"><span class="t">${day.at + 1 < total ? 'Next question' : 'See how you did'} &rarr;</span></button>` : ''}`;
+}
+
+function recallAction (btn) {
+  const s = loadRecall();
+  const t = todayIso();
+  const day = todaySession(s);
+  const act = btn.dataset.recall;
+  if (act === 'pick') {
+    if (day.picks[day.at] !== undefined && day.picks[day.at] !== null) return;
+    const i = Number(btn.dataset.i);
+    const q = day.qs[day.at];
+    const ok = q.options[i] === q.answer;
+    day.picks[day.at] = i;
+    if (ok) day.score++;
+    const c = s.cards[q.id] || { box: 0 };
+    c.box = ok ? Math.min(BOX_DAYS.length - 1, Math.max(1, c.box) + 1) : 1;
+    c.due = addDays(t, BOX_DAYS[c.box]);
+    s.cards[q.id] = c;
+  } else if (act === 'next') {
+    day.at++;
+    if (day.at >= day.qs.length) day.finished = true;
+  } else if (act === 'more') {
+    const qs = pickQuestions(s, 3, day.qs.map((q) => q.id));
+    if (!qs.length) return;
+    day.qs = day.qs.concat(qs);
+  }
+  saveRecall(s);
+  renderRecall();
+  if (act !== 'pick') $('recall').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+}
+
+function afterRender (from) {
+  linkNames();
+  renderRecall();
+  currentFrom = from;
+}
+let currentFrom = null;
+
+$('main').addEventListener('click', (e) => {
+  const r = e.target.closest('[data-recall]');
+  if (r) { recallAction(r); return; }
+  const w = e.target.closest('[data-who]');
+  if (w) openWho(w.dataset.who, currentFrom);
+});
+$('main').addEventListener('keydown', (e) => {
+  const w = e.target.closest('.who');
+  if (w && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openWho(w.dataset.who, currentFrom); }
+});
+$('whoCard').addEventListener('click', (e) => {
+  if (e.target === $('whoCard') || e.target.closest('#whoClose') || e.target.closest('.who-list a')) closeWho();
 });
 
 function resetIdle () {
@@ -605,7 +921,7 @@ route();
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
   const arm = () => {
-    document.querySelectorAll('.remember, .why, .names, .tale-card, .pager, .codex-era').forEach((el) => {
+    document.querySelectorAll('.remember, .why, .names, .deeper, .tale-card, .recall, .pager, .codex-era').forEach((el) => {
       if (el.classList.contains('reveal')) return;
       el.classList.add('reveal');
       io.observe(el);

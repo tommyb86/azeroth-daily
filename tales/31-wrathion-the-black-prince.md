@@ -30,3 +30,7 @@ A cleansed black dragon schemed to forge Azeroth into one army against the comin
 - **Deathwing**: Corrupted Aspect of the black dragonflight.
 - **Anduin Wrynn**: Prince of Stormwind who argued with Wrathion in Pandaria.
 - **Burning Legion**: The demon army Wrathion foresaw returning.
+
+## Go deeper
+
+- **Play**: Wrathion's legendary cloak questline in Mists of Pandaria.

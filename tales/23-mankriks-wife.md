@@ -32,3 +32,7 @@ Everyone searched the Barrens for Mankrik's wife; she had been killed by quilboa
 - **Olgra**: Mankrik's wife, lost in the Barrens.
 - **Crossroads**: Horde trading post in the middle of the Barrens.
 - **Quilboar**: Savage boar-people who raid the Barrens.
+
+## Go deeper
+
+- **Play**: The quest Lost in Battle, from Mankrik at the Crossroads in the original World of Warcraft.

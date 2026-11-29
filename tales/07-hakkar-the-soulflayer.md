@@ -33,3 +33,7 @@ The Atal'ai nearly brought the blood god Hakkar into the world, and were exiled 
 - **Zul'Gurub**: The Gurubashi capital, where Hakkar was worshipped.
 - **Atal'ai**: Troll priests devoted to summoning Hakkar.
 - **Sunken Temple**: The Atal'ai temple sunk by green dragons.
+
+## Go deeper
+
+- **Play**: The Zul'Gurub raid and the Sunken Temple dungeon in the original World of Warcraft.

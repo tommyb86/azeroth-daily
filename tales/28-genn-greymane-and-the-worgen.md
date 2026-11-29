@@ -32,3 +32,8 @@ Gilneas walled itself off, was cursed and invaded, and finally rejoined the Alli
 - **Worgen**: Humans cursed to become wolf-like beasts.
 - **Greymane Wall**: The barrier that sealed Gilneas off from the world.
 - **Liam Greymane**: Genn's son, killed by an arrow meant for his father.
+
+## Go deeper
+
+- **Play**: The Worgen starting zone in Cataclysm.
+- **Read**: Curse of the Worgen, a comic by Micky Neilson and James Waugh.

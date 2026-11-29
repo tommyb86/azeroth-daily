@@ -35,3 +35,7 @@ Aegwynn slew Sargeras' avatar, never knowing that his spirit had hidden inside h
 - **Sargeras**: The fallen titan who leads the Burning Legion.
 - **Tomb of Sargeras**: The sunken ruin where Aegwynn sealed his avatar's body.
 - **Medivh**: Aegwynn's son, heir to her power.
+
+## Go deeper
+
+- **Read**: The Last Guardian, a novel by Jeff Grubb.

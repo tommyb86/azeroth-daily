@@ -30,3 +30,8 @@ Sylvanas turned on the Jailer and was sentenced to free the souls of the Maw.
 - **The Jailer**: Zovaal, ruler of the Maw, who sought to remake reality.
 - **The Maw**: The prison of the damned in the Shadowlands.
 - **Winter Queen**: A ruler of the Shadowlands who passed Sylvanas's sentence.
+
+## Go deeper
+
+- **Play**: The Sepulcher of the First Ones raid in Shadowlands.
+- **Read**: Sylvanas, a novel by Christie Golden.

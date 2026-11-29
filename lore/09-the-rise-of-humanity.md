@@ -24,3 +24,7 @@ Humans united as Arathor, beat the trolls with elven help, and spread into seven
 - **Strom**: Arathor's capital.
 - **Dalaran**: The human city of mages.
 - **Guardian of Tirisfal**: A single, powerful mage chosen to fight demons in secret.
+
+## Go deeper
+
+- **Read**: World of Warcraft: Chronicle, a three-volume lore history by Blizzard Entertainment.

@@ -34,3 +34,7 @@ The lost King of Stormwind lived as the gladiator Lo'Gosh before reclaiming his 
 - **Valeera Sanguinar**: Blood elf rogue and Varian's friend in the arena.
 - **Broll Bearmantle**: Night elf druid who fought beside Varian.
 - **Onyxia**: Black dragon disguised as Lady Katrana Prestor.
+
+## Go deeper
+
+- **Read**: World of Warcraft, a comic series by Walter Simonson and Louise Simonson.

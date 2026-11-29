@@ -33,3 +33,7 @@ Neltharion tricked his fellow Aspects into empowering the Dragon Soul, then turn
 - **Malygos**: The blue Aspect, whose flight was nearly destroyed.
 - **Alexstrasza**: The red Aspect, guardian of life.
 - **Deathwing**: The name Neltharion took after his betrayal.
+
+## Go deeper
+
+- **Read**: The Demon Soul, a novel by Richard A. Knaak.

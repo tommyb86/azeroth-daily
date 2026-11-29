@@ -33,3 +33,7 @@ Prince Kael'thas sought magic to save his people and ended as a servant of the B
 - **Kil'jaeden**: Burning Legion lord who corrupted Kael'thas.
 - **Tempest Keep**: Flying naaru fortress Kael'thas made his seat in Outland.
 - **Magisters' Terrace**: Palace on Quel'Danas where Kael'thas died.
+
+## Go deeper
+
+- **Play**: The Tempest Keep raid and the Magisters' Terrace dungeon in The Burning Crusade.

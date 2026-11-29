@@ -35,3 +35,7 @@ Dragons sealed the insect armies behind the Scarab Wall, and grieving Fandral sh
 - **Anachronos**: Bronze dragon who made the Scepter of the Shifting Sands.
 - **Ahn'Qiraj**: The insect city ruled by the qiraji, servants of C'Thun.
 - **Scarab Wall**: The magical barrier sealing Ahn'Qiraj.
+
+## Go deeper
+
+- **Play**: The Scepter of the Shifting Sands questline and the Ahn'Qiraj raids in the original World of Warcraft.

@@ -24,3 +24,8 @@ The Titans shaped Azeroth to protect the world-soul growing inside it.
 - **Sargeras**: The Pantheon's champion against demons.
 - **Titan-forged**: Servants built by the Titans, such as Keepers and earthen.
 - **Ulduar**: A vast Titan city in Northrend.
+
+## Go deeper
+
+- **Play**: The Ulduar raid in Wrath of the Lich King.
+- **Read**: World of Warcraft: Chronicle Volume 1, a lore history by Blizzard Entertainment.

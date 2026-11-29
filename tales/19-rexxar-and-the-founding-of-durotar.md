@@ -33,3 +33,7 @@ A lone beastmaster and his bear helped save the new Horde's homeland.
 - **Daelin Proudmoore**: Kul Tiran admiral who attacked Durotar.
 - **Chen Stormstout**: Pandaren brewmaster who fought beside Rexxar.
 - **Durotar**: The orc homeland in Kalimdor, named after Thrall's father.
+
+## Go deeper
+
+- **Play**: The Founding of Durotar bonus campaign in Warcraft III: The Frozen Throne.

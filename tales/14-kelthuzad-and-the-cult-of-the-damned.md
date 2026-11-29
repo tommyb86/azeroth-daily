@@ -34,3 +34,8 @@ A proud archmage sold his soul to the Lich King and poisoned Lordaeron's bread.
 - **Cult of the Damned**: Human followers of the Lich King who spread the plague.
 - **Lich King**: The dark power ruling the undead from Northrend.
 - **Andorhal**: Lordaeron town where Arthas killed Kel'Thuzad.
+
+## Go deeper
+
+- **Play**: The Humans campaign in Warcraft III: Reign of Chaos.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.

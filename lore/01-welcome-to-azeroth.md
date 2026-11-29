@@ -24,3 +24,7 @@ Alliance and Horde fight on the surface; gods and demons fight over the world it
 - **Horde**: Faction founded by orcs, with trolls, tauren, Forsaken and others.
 - **Eastern Kingdoms**: The continent where human kingdoms began.
 - **Kalimdor**: The western continent, ancient home of the night elves.
+
+## Go deeper
+
+- **Read**: World of Warcraft: Chronicle Volume 1, a lore history by Blizzard Entertainment.

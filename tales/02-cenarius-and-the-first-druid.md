@@ -31,3 +31,7 @@ Malfurion found his gift in nature, while Illidan, failing at druidism, turned t
 - **Cenarius**: Forest demigod who taught Malfurion druidism.
 - **Tyrande Whisperwind**: Priestess of Elune loved by both brothers.
 - **Druid**: A shapeshifting guardian who draws on the power of nature.
+
+## Go deeper
+
+- **Read**: The Well of Eternity, a novel by Richard A. Knaak.

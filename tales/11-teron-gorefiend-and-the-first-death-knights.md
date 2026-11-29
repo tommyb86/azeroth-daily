@@ -32,3 +32,8 @@ Orc warlock spirits placed in the bodies of dead Stormwind knights became the fi
 - **Gul'dan**: Orc warlock who created the death knights.
 - **Death knight**: A fallen warrior raised and filled with dark, deathly magic.
 - **Necrolyte**: An orc warlock skilled in death magic.
+
+## Go deeper
+
+- **Play**: The Orcs campaign in Warcraft II: Tides of Darkness.
+- **Read**: World of Warcraft: Chronicle Volume 2, a history by Blizzard Entertainment.

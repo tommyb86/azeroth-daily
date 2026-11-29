@@ -67,6 +67,12 @@ function parse (file, text) {
     return [m[1], m[2]]
   })
 
+  const deeper = (sections['go deeper'] || []).map((l) => {
+    const m = l.match(/^- \*\*(Play|Read|Watch)\*\*: (.+)$/)
+    if (!m) throw new Error(`${file}: bad go deeper line "${l}"`)
+    return [m[1], inline(m[2])]
+  })
+
   const words = sections.story.join(' ').split(/\s+/).length +
     (sections['why it matters'] || []).join(' ').split(/\s+/).length
 
@@ -81,6 +87,7 @@ function parse (file, text) {
     why: toBlocks(sections['why it matters'] || []),
     remember: inline((sections.remember || []).join(' ')),
     terms: terms.map(([n, d]) => [inline(n), inline(d)]),
+    deeper,
     minutes: Math.max(1, Math.round(words / 200))
   }
 }

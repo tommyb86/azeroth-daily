@@ -24,3 +24,8 @@ Azeroth's soul is waking, and the Void wants to claim it.
 - **Xal'atath**: A Void herald freed from a dagger.
 - **Khaz Algar**: An underground continent of earthen.
 - **Earthen**: Stone titan-forged, ancestors of the dwarves.
+
+## Go deeper
+
+- **Play**: The Khaz Algar zones and the Nerub-ar Palace raid in The War Within.
+- **Watch**: The War Within opening cinematic.

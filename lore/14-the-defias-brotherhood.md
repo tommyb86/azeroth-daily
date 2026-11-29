@@ -26,3 +26,7 @@ Cheated builders became bandits, and a riot cost Stormwind its queen.
 - **Westfall**: Farmlands west of Stormwind, home of the Defias.
 - **The Deadmines**: The Defias hideout and shipyard.
 - **Lady Katrana Prestor**: A suspicious noble at Stormwind's court.
+
+## Go deeper
+
+- **Play**: The Westfall questline and the Deadmines dungeon in original World of Warcraft.

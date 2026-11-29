@@ -35,3 +35,7 @@ A reckless mage, an elf ranger and a disguised dragon freed the queen of the red
 - **Korialstrasz**: Red dragon and Alexstrasza's consort, disguised as the mage Krasus.
 - **Alexstrasza**: The red Dragon Aspect, queen of the red dragons.
 - **Grim Batol**: Mountain fortress where the Dragonmaw held Alexstrasza captive.
+
+## Go deeper
+
+- **Read**: Day of the Dragon, a novel by Richard A. Knaak.

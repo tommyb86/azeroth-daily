@@ -26,3 +26,8 @@ A possessed Guardian opened the Dark Portal, and Stormwind fell.
 - **Anduin Lothar**: Stormwind's greatest warrior.
 - **Khadgar**: Medivh's apprentice, later a great archmage.
 - **Karazhan**: Medivh's tower.
+
+## Go deeper
+
+- **Play**: Warcraft: Orcs & Humans, the original Warcraft game.
+- **Read**: The Last Guardian, a novel by Jeff Grubb.

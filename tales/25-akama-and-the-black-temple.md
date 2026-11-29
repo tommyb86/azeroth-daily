@@ -31,3 +31,8 @@ A patient Broken elder betrayed Illidan to win back his people's holy temple.
 - **Ashtongue Deathsworn**: Akama's followers within the Black Temple.
 - **Maiev Shadowsong**: Night elf warden who had long hunted Illidan.
 - **Black Temple**: Illidan's fortress, once the draenei Temple of Karabor.
+
+## Go deeper
+
+- **Play**: The Black Temple raid in The Burning Crusade.
+- **Read**: Illidan, a novel by William King.

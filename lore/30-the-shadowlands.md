@@ -24,3 +24,9 @@ Sylvanas broke the sky open; the Jailer, master of the Maw, was behind it all.
 - **The Maw**: A prison realm for doomed souls.
 - **The Jailer**: Ruler of the Maw who sought to remake reality.
 - **Covenant**: One of the ruling powers of the Shadowlands.
+
+## Go deeper
+
+- **Play**: The Sepulcher of the First Ones raid in Shadowlands.
+- **Read**: Shadows Rising, a novel by Madeleine Roux.
+- **Watch**: The Shadowlands opening cinematic.

@@ -24,3 +24,8 @@ Arthas nearly wiped out the high elves; the survivors became blood elves and joi
 - **Kael'thas Sunstrider**: Prince of the blood elves.
 - **Kel'Thuzad**: Necromancer revived as a lich using the Sunwell.
 - **Silvermoon**: The blood elf capital.
+
+## Go deeper
+
+- **Play**: The Alliance campaign in Warcraft III: The Frozen Throne.
+- **Read**: Arthas: Rise of the Lich King, a novel by Christie Golden.

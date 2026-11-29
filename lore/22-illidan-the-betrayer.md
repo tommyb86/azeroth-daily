@@ -24,3 +24,9 @@ Illidan became part demon to fight demons.
 - **Naga**: Serpentine descendants of Azshara's Highborne.
 - **Demon hunter**: An elf warrior who wields demonic power.
 - **Outland**: The shattered remnant of Draenor.
+
+## Go deeper
+
+- **Play**: The Black Temple raid in The Burning Crusade.
+- **Read**: Illidan, a novel by William King.
+- **Watch**: The Burning Crusade opening cinematic.
