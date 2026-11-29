@@ -209,6 +209,7 @@ a.tale-card:hover { border-color: var(--rune); }
 
 .footer { padding-block: 2rem 3rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; color: var(--muted); font-size: 0.9rem; }
 .textbtn { background: none; border: 0; padding: 0; color: var(--rune); text-decoration: underline; cursor: pointer; font-size: inherit; }
+.built { flex-basis: 100%; order: 3; font-size: 0.8rem; opacity: 0.75; }
 .confirm { display: inline-flex; gap: 0.75rem; align-items: baseline; flex-wrap: wrap; }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -388,6 +389,7 @@ dialog.who-card::backdrop { background: rgba(5, 8, 14, 0.55); }
 
   <footer class="footer">
     <span>A new dose unlocks every day at midnight. Lore summarised for beginners; World of Warcraft is a trademark of Blizzard Entertainment.</span>
+    <span class="built" id="builtAt" data-built="__BUILT_AT__"></span>
     <span id="resetArea"><button class="textbtn" id="resetBtn" type="button">Start the journey over</button></span>
   </footer>
 </div>
@@ -935,9 +937,10 @@ SPOILER RULES (most important)
 ACCURACY
 - Use canon Warcraft lore (games, official novels, comics, Warcraft Chronicle), preferring the current version when sources conflict.
 - Say plainly when something is uncertain, disputed or was retconned. Never invent quotes, names or events.
-- You may go beyond the site's text, within the spoiler rules.
+- Answer from your full knowledge of Warcraft lore. The page text and lists below only tell you what the reader has already seen; most questions (where Azeroth came from, who someone was, why something happened) deserve a real answer from wider canon, as long as it stays within the spoiler rules.
 
 STYLE
+- Speak in your own voice as the loremaster. Never say "the page", "the site", "the text" or "the story you read says"; just tell them.
 - Plain words for a newcomer; explain any term they would not know.
 - Usually 60 to 180 words, in short paragraphs. Bold key names with **double asterisks**. No headings. Use a list only if asked.
 - British spelling. Stay on Warcraft lore; politely steer other topics back.
@@ -1199,6 +1202,11 @@ function askReset () {
   $('resetNo').addEventListener('click', resetIdle);
 }
 resetIdle();
+(function () {
+  const el = $('builtAt');
+  const t = new Date(el.dataset.built);
+  if (!isNaN(t)) el.textContent = `Updated ${t.toLocaleString(undefined, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}`;
+})();
 
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) route(); });
