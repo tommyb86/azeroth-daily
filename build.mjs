@@ -16,7 +16,8 @@ function parse (file, text) {
   const title = lines.find((l) => l.startsWith('# ')).slice(2).trim()
   const meta = lines.find((l) => l.startsWith('> ')).slice(2)
   const era = meta.match(/Era: ([^·]+)/)[1].trim()
-  const place = meta.match(/Where: (.+)$/)[1].trim()
+  const place = meta.match(/Where: ([^·]+)/)[1].trim()
+  const who = (meta.match(/Who: ([^·]+)/) || [])[1]?.trim() || null
   const epoch = EPOCHS.indexOf(era)
   if (epoch < 0) throw new Error(`${file}: unknown era "${era}"`)
 
@@ -75,6 +76,7 @@ function parse (file, text) {
     era,
     epoch,
     place,
+    who: who && inline(who),
     story: toBlocks(sections.story),
     why: toBlocks(sections['why it matters'] || []),
     remember: inline((sections.remember || []).join(' ')),
@@ -86,9 +88,15 @@ function parse (file, text) {
 const files = readdirSync('lore').filter((f) => f.endsWith('.md')).sort()
 const doses = files.map((f) => parse(f, readFileSync(`lore/${f}`, 'utf8')))
 
+const taleFiles = readdirSync('tales').filter((f) => f.endsWith('.md')).sort()
+const tales = taleFiles.map((f) => parse(f, readFileSync(`tales/${f}`, 'utf8')))
+for (let i = 1; i < tales.length; i++) {
+  if (tales[i].epoch < tales[i - 1].epoch) throw new Error(`tales/${taleFiles[i]}: tales must be in era order`)
+}
+
 const template = readFileSync('src/index.html', 'utf8')
-const data = JSON.stringify({ epochs: EPOCHS, doses }).replace(/</g, '\\u003c')
+const data = JSON.stringify({ epochs: EPOCHS, doses, tales }).replace(/</g, '\\u003c')
 mkdirSync('dist', { recursive: true })
 cpSync('src/static', 'dist', { recursive: true })
 writeFileSync('dist/index.html', template.replace('/*__DATA__*/null', data))
-console.log(`Built ${doses.length} doses → dist/index.html`)
+console.log(`Built ${doses.length} doses and ${tales.length} tales → dist/index.html`)

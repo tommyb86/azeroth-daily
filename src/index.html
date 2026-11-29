@@ -161,6 +161,31 @@ button { font: inherit; color: inherit; }
 .nav-link.locked { cursor: default; color: var(--muted); background: transparent; border-style: dashed; }
 .nav-link.locked:hover { border-color: var(--line); }
 .countdown { font-variant-numeric: tabular-nums; }
+
+.tale-ticks { height: 5px; }
+.tale-ticks:empty { display: none; }
+.tick.tale { background: var(--locked); opacity: 0.4; }
+.tick.tale.open { background: var(--rune); opacity: 0.55; }
+.tick.tale.open:hover { opacity: 0.9; }
+.tick.tale.here { opacity: 1; box-shadow: 0 0 0 2px var(--bg), 0 0 0 3px var(--rune); }
+
+/* Tales: side stories about the people of each era. */
+.tale-card {
+  display: grid; gap: 0.25rem; max-width: var(--measure); margin: 2.5rem 0 0; padding: 1rem 1.25rem;
+  border: 1px solid color-mix(in srgb, var(--rune) 45%, var(--line)); border-left: 3px solid var(--rune); border-radius: 4px;
+  background: color-mix(in srgb, var(--rune) 7%, var(--surface)); color: var(--ink); text-decoration: none;
+}
+a.tale-card:hover { border-color: var(--rune); }
+.tale-card .label { color: var(--rune); }
+.tale-card .t { font: 700 1.35rem/1.25 var(--font-display); }
+.tale-card .tale-meta { font-size: 0.9rem; color: var(--muted); }
+.tale-card.locked { background: transparent; border-style: dashed; border-left-style: solid; }
+.tale-card.locked .t { color: var(--muted); }
+.dose.tale .eyebrow .day { color: var(--rune); }
+.dose.tale .story p:first-child::first-letter { color: var(--rune); }
+.codex ol.codex-tales { margin-top: 0.35rem; border-top: 0; }
+.codex-tales .cd { color: var(--rune); }
+.codex-tales .ct { font-style: italic; }
 .nav-link .early { justify-self: end; margin-top: 0.35rem; font-size: 0.95rem; }
 
 /* Codex */
@@ -269,7 +294,7 @@ button { font: inherit; color: inherit; }
 
 <script>
 const DATA = /*__DATA__*/null;
-const { epochs, doses } = DATA;
+const { epochs, doses, tales } = DATA;
 const N = doses.length;
 const DAY_MS = 86400000;
 const KEY = 'azeroth-daily.start';
@@ -294,21 +319,82 @@ function readStart () {
 }
 
 let start = readStart();
-const unlocked = () => Math.min(N, Math.max(1, Math.round((localDate(new Date()) - start) / DAY_MS) + 1));
+const T = tales.length;
+// Days since the journey began, uncapped (tales keep coming after the chronicle ends).
+const rawDay = () => Math.max(1, Math.round((localDate(new Date()) - start) / DAY_MS) + 1);
+const unlocked = () => Math.min(N, rawDay());
 
-function renderTimeline (current) {
+// Tales open at most one a day, and only once the chronicle has reached their era (no spoilers).
+const eraReached = (day) => {
+  let e = 0;
+  for (let i = 0; i < Math.min(day, N); i++) e = Math.max(e, doses[i].epoch);
+  return e;
+};
+function taleSchedule (upto) {
+  const days = [];
+  for (let d = 1; d <= upto && days.length < T; d++) {
+    if (tales[days.length].epoch <= eraReached(d)) days.push(d);
+  }
+  return days;
+}
+const talesOpen = () => taleSchedule(rawDay()).length;
+// The journey day on which tale k unlocks.
+const taleDay = (k) => taleSchedule(N + T + 1)[k - 1];
+const whenText = (days) => days <= 0 ? 'today' : days === 1 ? 'tomorrow' : `in ${days} days`;
+
+function renderTimeline (current, kind) {
   const open = unlocked();
-  const groups = epochs.map((name, i) => ({ name, i, items: doses.map((d, n) => ({ d, n: n + 1 })).filter((x) => x.d.epoch === i) }))
-    .filter((g) => g.items.length);
+  const topen = talesOpen();
+  const curEpoch = kind === 'tale' ? tales[current - 1].epoch : doses[current - 1].epoch;
+  const groups = epochs.map((name, i) => ({
+    name, i,
+    items: doses.map((d, n) => ({ d, n: n + 1 })).filter((x) => x.d.epoch === i),
+    tales: tales.map((d, n) => ({ d, n: n + 1 })).filter((x) => x.d.epoch === i)
+  })).filter((g) => g.items.length);
   $('eras').innerHTML = groups.map((g) => `
-    <li class="era${g.i === doses[current - 1].epoch ? ' current' : ''}" style="--n:${g.items.length}" title="${g.name}">
+    <li class="era${g.i === curEpoch ? ' current' : ''}" style="--n:${g.items.length}" title="${g.name}">
       <div class="ticks">${g.items.map(({ d, n }) => n <= open
-        ? `<button type="button" class="tick open${n === current ? ' here' : ''}" data-day="${n}" aria-label="Day ${n}: ${d.title}" title="Day ${n}: ${d.title}"></button>`
+        ? `<button type="button" class="tick open${kind === 'dose' && n === current ? ' here' : ''}" data-day="${n}" aria-label="Day ${n}: ${d.title}" title="Day ${n}: ${d.title}"></button>`
         : `<span class="tick" title="Day ${n}: locked"></span>`).join('')}</div>
+      <div class="ticks tale-ticks">${g.tales.map(({ d, n }) => n <= topen
+        ? `<button type="button" class="tick tale open${kind === 'tale' && n === current ? ' here' : ''}" data-tale="${n}" aria-label="Tale ${n}: ${d.title}" title="Tale: ${d.title}"></button>`
+        : `<span class="tick tale" title="Tale: locked"></span>`).join('')}</div>
       <span class="era-name">${g.name}</span>
     </li>`).join('');
-  const d = doses[current - 1];
-  $('timelineCaption').innerHTML = `You are in <strong>${d.era}</strong>. ${open} of ${N} stories unlocked.`;
+  const d = kind === 'tale' ? tales[current - 1] : doses[current - 1];
+  $('timelineCaption').innerHTML = `You are in <strong>${d.era}</strong>. ${open} of ${N} stories and ${topen} of ${T} tales unlocked.`;
+}
+
+function storyBody (d) {
+  return `
+    <h2>${d.title}</h2>
+    <p class="place">${d.place}</p>
+    <div class="story">${d.story}</div>
+    <aside class="remember"><span class="label">remember</span><p>${d.remember}</p></aside>
+    <section class="why"><h3 class="label">why it matters</h3>${d.why}</section>
+    <section class="names"><h3 class="label">key names</h3><dl>${d.terms.map(([t, def]) => `<dt>${t}</dt><dd>${def}</dd>`).join('')}</dl></section>`;
+}
+
+// The "next" box when the next item is still locked: a countdown if it opens tomorrow, plus a way to read early.
+function lockedNext (title, inDays, href) {
+  if (inDays === 1) {
+    return `<div class="nav-link next locked" aria-live="polite"><span class="label">unlocks in <span class="countdown" id="countdown"></span></span><span class="t">${title}</span><button class="textbtn early" id="readEarly" type="button" data-href="${href}">Can’t wait? Read it now</button></div>`;
+  }
+  return `<div class="nav-link next locked"><span class="label">unlocks ${whenText(inDays)}</span><span class="t">${title}</span></div>`;
+}
+
+function taleCard () {
+  const topen = talesOpen();
+  const day = rawDay();
+  if (topen && taleDay(topen) === day) {
+    const t = tales[topen - 1];
+    return `<a class="tale-card" href="#tale-${topen}"><span class="label">new tale today &middot; ${t.who}</span><span class="t">${t.title}</span><span class="tale-meta">${t.minutes} min read &rarr;</span></a>`;
+  }
+  if (topen < T) {
+    const t = tales[topen];
+    return `<div class="tale-card locked"><span class="label">next tale &middot; ${whenText(taleDay(topen + 1) - day)}</span><span class="t">${t.title}</span></div>`;
+  }
+  return '';
 }
 
 function doseView (n) {
@@ -320,19 +406,15 @@ function doseView (n) {
   if (next && n + 1 <= open) {
     nextHtml = `<a class="nav-link next" href="#day-${n + 1}"><span class="label">day ${n + 1} &rarr;</span><span class="t">${next.title}</span></a>`;
   } else if (next) {
-    nextHtml = `<div class="nav-link next locked" aria-live="polite"><span class="label">unlocks in <span class="countdown" id="countdown"></span></span><span class="t">${next.title}</span><button class="textbtn early" id="readEarly" type="button" data-day="${n + 1}">Can’t wait? Read it now</button></div>`;
+    nextHtml = lockedNext(next.title, 1, `#day-${n + 1}`);
   } else {
     nextHtml = `<a class="nav-link next" href="#codex"><span class="label">journey complete</span><span class="t">Browse the codex</span></a>`;
   }
   return `
   <article class="dose">
     <div class="eyebrow label"><span class="day">day ${n}</span><span>${d.era}</span><span>${d.minutes} min read</span></div>
-    <h2>${d.title}</h2>
-    <p class="place">${d.place}</p>
-    <div class="story">${d.story}</div>
-    <aside class="remember"><span class="label">remember</span><p>${d.remember}</p></aside>
-    <section class="why"><h3 class="label">why it matters</h3>${d.why}</section>
-    <section class="names"><h3 class="label">key names</h3><dl>${d.terms.map(([t, def]) => `<dt>${t}</dt><dd>${def}</dd>`).join('')}</dl></section>
+    ${storyBody(d)}
+    ${n === open ? taleCard() : ''}
     <nav class="pager" aria-label="Other days">
       ${prev ? `<a class="nav-link" href="#day-${n - 1}"><span class="label">&larr; day ${n - 1}</span><span class="t">${prev.title}</span></a>` : '<span></span>'}
       ${nextHtml}
@@ -340,20 +422,52 @@ function doseView (n) {
   </article>`;
 }
 
+function taleView (k) {
+  const d = tales[k - 1];
+  const topen = talesOpen();
+  const prev = k > 1 ? tales[k - 2] : null;
+  const next = k < T ? tales[k] : null;
+  let nextHtml;
+  if (next && k + 1 <= topen) {
+    nextHtml = `<a class="nav-link next" href="#tale-${k + 1}"><span class="label">next tale &rarr;</span><span class="t">${next.title}</span></a>`;
+  } else if (next) {
+    nextHtml = lockedNext(next.title, taleDay(k + 1) - rawDay(), `#tale-${k + 1}`);
+  } else {
+    nextHtml = `<a class="nav-link next" href="#codex"><span class="label">every tale told</span><span class="t">Browse the codex</span></a>`;
+  }
+  return `
+  <article class="dose tale">
+    <div class="eyebrow label"><span class="day">tale ${k}</span><span>${d.era}</span><span>${d.who}</span><span>${d.minutes} min read</span></div>
+    ${storyBody(d)}
+    <nav class="pager" aria-label="Other tales">
+      ${prev ? `<a class="nav-link" href="#tale-${k - 1}"><span class="label">&larr; previous tale</span><span class="t">${prev.title}</span></a>` : `<a class="nav-link" href="#day-${unlocked()}"><span class="label">&larr; back to</span><span class="t">Today’s story</span></a>`}
+      ${nextHtml}
+    </nav>
+  </article>`;
+}
+
 function codexView () {
   const open = unlocked();
-  const groups = epochs.map((name, i) => ({ name, items: doses.map((d, k) => ({ d, n: k + 1 })).filter((x) => x.d.epoch === i) }))
-    .filter((g) => g.items.length);
+  const topen = talesOpen();
+  const day = rawDay();
+  const groups = epochs.map((name, i) => ({
+    name,
+    items: doses.map((d, k) => ({ d, n: k + 1 })).filter((x) => x.d.epoch === i),
+    tales: tales.map((d, k) => ({ d, n: k + 1 })).filter((x) => x.d.epoch === i)
+  })).filter((g) => g.items.length);
   return `
   <section class="codex">
     <h2>The Codex</h2>
-    <p>Every story so far, grouped by era. Locked stories appear one per day, in the order events happened.</p>
+    <p>Every story so far, grouped by era, with the tales of the people who lived through it. Stories unlock one a day in the order events happened; each tale unlocks once you reach its era.</p>
     ${groups.map((g) => `
       <div class="codex-era">
         <h3 class="label">${g.name}</h3>
         <ol>${g.items.map(({ d, n }) => n <= open
           ? `<li${n === open ? ' class="today"' : ''}><a href="#day-${n}"><span class="cd">day ${n}</span><span class="ct">${d.title}</span><span class="cm">${n === open ? 'today' : d.minutes + ' min'}</span></a></li>`
-          : `<li><span><span class="cd">day ${n}</span><span class="ct">Locked</span><span class="cm">${n - open === 1 ? 'tomorrow' : 'in ' + (n - open) + ' days'}</span></span></li>`).join('')}</ol>
+          : `<li><span><span class="cd">day ${n}</span><span class="ct">Locked</span><span class="cm">${whenText(n - open)}</span></span></li>`).join('')}</ol>
+        ${g.tales.length ? `<ol class="codex-tales">${g.tales.map(({ d, n }) => n <= topen
+          ? `<li${taleDay(n) === day ? ' class="today"' : ''}><a href="#tale-${n}"><span class="cd">tale</span><span class="ct">${d.title}</span><span class="cm">${taleDay(n) === day ? 'new' : d.minutes + ' min'}</span></a></li>`
+          : `<li><span><span class="cd">tale</span><span class="ct">Locked</span><span class="cm">${whenText(taleDay(n) - day)}</span></span></li>`).join('')}</ol>` : ''}
       </div>`).join('')}
   </section>`;
 }
@@ -372,39 +486,47 @@ function tickCountdown () {
 
 function route () {
   const open = unlocked();
+  const topen = talesOpen();
   $('dayNum').textContent = open;
   $('dayTotal').textContent = N;
   const hash = location.hash.slice(1);
   const m = hash.match(/^day-(\d+)$/);
-  let current = open;
+  const t = hash.match(/^tale-(\d+)$/);
   let html;
   if (hash === 'codex') {
     html = codexView();
     document.title = 'Codex · Azeroth Daily';
+    renderTimeline(open, 'dose');
+  } else if ((t && topen) || (!m && rawDay() > N && topen)) {
+    // After the chronicle ends, "today" is the newest tale.
+    const k = t ? Math.min(topen, Math.max(1, Number(t[1]))) : topen;
+    html = taleView(k);
+    document.title = `${tales[k - 1].title} · Azeroth Daily`;
+    renderTimeline(k, 'tale');
   } else {
-    if (m) current = Math.min(N, Math.max(1, Number(m[1])));
+    const current = m ? Math.min(open, Math.max(1, Number(m[1]))) : open;
     html = doseView(current);
     document.title = `${doses[current - 1].title} · Azeroth Daily`;
+    renderTimeline(current, 'dose');
   }
-  renderTimeline(current);
   $('main').innerHTML = html;
   clearInterval(timer);
   tickCountdown();
   timer = setInterval(tickCountdown, 1000);
 }
 
-// Read the next story early: shift the start date back a day, so the schedule carries on from there.
+// Read the next item early: shift the start date back a day, so the schedule carries on from there.
 $('main').addEventListener('click', (e) => {
   const b = e.target.closest('#readEarly');
   if (!b) return;
   start = new Date(start.getFullYear(), start.getMonth(), start.getDate() - 1);
   try { localStorage.setItem(KEY, iso(start)); } catch (err) {}
-  location.hash = `day-${b.dataset.day}`;
+  if (location.hash === b.dataset.href) route(); else location.hash = b.dataset.href;
 });
 
 $('eras').addEventListener('click', (e) => {
   const b = e.target.closest('.tick.open');
-  if (b) location.hash = `day-${b.dataset.day}`;
+  if (b) location.hash = b.dataset.tale ? `tale-${b.dataset.tale}` : `day-${b.dataset.day}`;
 });
 
 function resetIdle () {
@@ -483,7 +605,7 @@ route();
     entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { rootMargin: '0px 0px -8% 0px' });
   const arm = () => {
-    document.querySelectorAll('.remember, .why, .names, .pager, .codex-era').forEach((el) => {
+    document.querySelectorAll('.remember, .why, .names, .tale-card, .pager, .codex-era').forEach((el) => {
       if (el.classList.contains('reveal')) return;
       el.classList.add('reveal');
       io.observe(el);

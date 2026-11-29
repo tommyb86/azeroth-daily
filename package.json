@@ -3,8 +3,8 @@
   "version": "1.0.0",
   "description": "A daily micro dose of Warcraft lore",
   "scripts": {
-    "lint": "hallmark lint \"lore/*.md\" README.md",
-    "fix": "hallmark fix \"lore/*.md\" README.md",
+    "lint": "hallmark lint \"lore/*.md\" \"tales/*.md\" README.md",
+    "fix": "hallmark fix \"lore/*.md\" \"tales/*.md\" README.md",
     "build": "node build.mjs",
     "test": "npm run lint && npm run build"
   },
