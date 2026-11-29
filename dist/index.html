@@ -161,6 +161,7 @@ button { font: inherit; color: inherit; }
 .nav-link.locked { cursor: default; color: var(--muted); background: transparent; border-style: dashed; }
 .nav-link.locked:hover { border-color: var(--line); }
 .countdown { font-variant-numeric: tabular-nums; }
+.nav-link .early { justify-self: end; margin-top: 0.35rem; font-size: 0.95rem; }
 
 /* Codex */
 .codex { padding-block: 2.5rem 1rem; }
@@ -319,7 +320,7 @@ function doseView (n) {
   if (next && n + 1 <= open) {
     nextHtml = `<a class="nav-link next" href="#day-${n + 1}"><span class="label">day ${n + 1} &rarr;</span><span class="t">${next.title}</span></a>`;
   } else if (next) {
-    nextHtml = `<div class="nav-link next locked" aria-live="polite"><span class="label">unlocks in <span class="countdown" id="countdown"></span></span><span class="t">${next.title}</span></div>`;
+    nextHtml = `<div class="nav-link next locked" aria-live="polite"><span class="label">unlocks in <span class="countdown" id="countdown"></span></span><span class="t">${next.title}</span><button class="textbtn early" id="readEarly" type="button" data-day="${n + 1}">Can’t wait? Read it now</button></div>`;
   } else {
     nextHtml = `<a class="nav-link next" href="#codex"><span class="label">journey complete</span><span class="t">Browse the codex</span></a>`;
   }
@@ -391,6 +392,15 @@ function route () {
   tickCountdown();
   timer = setInterval(tickCountdown, 1000);
 }
+
+// Read the next story early: shift the start date back a day, so the schedule carries on from there.
+$('main').addEventListener('click', (e) => {
+  const b = e.target.closest('#readEarly');
+  if (!b) return;
+  start = new Date(start.getFullYear(), start.getMonth(), start.getDate() - 1);
+  try { localStorage.setItem(KEY, iso(start)); } catch (err) {}
+  location.hash = `day-${b.dataset.day}`;
+});
 
 $('eras').addEventListener('click', (e) => {
   const b = e.target.closest('.tick.open');
